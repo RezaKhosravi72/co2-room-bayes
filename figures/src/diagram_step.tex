@@ -1,0 +1,15 @@
+\input{diagram_style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[go,soft] (0,0)--(5.6,0) node[right,small] {time};
+  \draw[go,soft] (0,0)--(0,3.5) node[above,small] {level};
+  \draw[dashed,line width=.8pt] (0,2.9)--(5.2,2.9);
+  \node[anchor=south west] at (0.1,2.95) {target $T_k=C_\mathrm{out}+g\,o_k/\lambda$};
+  \draw[model,line width=1.5pt,domain=0:2.4,samples=60] plot ({.9+\x},{2.9-2.3*exp(-.6*\x)});
+  \coordinate (a) at (.9,.6); \coordinate (b) at (3.3,2.355);
+  \draw[densely dotted,soft] (a)--(.9,0) (b)--(3.3,0) (a)--(3.75,.6) (b)--(3.75,2.355);
+  \fill[model] (a) circle (2.2pt) node[left,ink] {$C_k$}; \fill[model] (b) circle (2.2pt) node[above left,ink,yshift=-1pt] {$C_{k+1}$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt},line width=.7pt] (3.85,.62)--(3.85,2.33) node[midway,right=5pt,align=left] {the step closes\\ $1-e^{-\lambda\Delta t}$\\ of the distance};
+  \draw[<->,soft] (.9,-.28)--(3.3,-.28) node[midway,below,small] {$\Delta t$};
+\end{tikzpicture}
+\end{document}

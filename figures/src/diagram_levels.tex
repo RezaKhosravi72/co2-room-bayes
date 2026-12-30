@@ -1,0 +1,21 @@
+\input{diagram_style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}[on background layer]
+    \draw[model!40,line width=.8pt,rounded corners=5pt,fill=model!4] (-3.35,1.95) rectangle (3.35,3.42);
+  \end{scope}
+  \node[small,anchor=east] at (3.3,2.12) {each day $d$};
+  \node[box=people!80!black,minimum width=2.7cm] (L) at (-1.65,4.35) {typical rate $\lambda$\\ spread $s_\lambda$};
+  \node[box=people!80!black,minimum width=2.7cm] (G) at (1.65,4.35) {typical source $g$\\ spread $s_g$};
+  \node[box,minimum width=2.7cm] (l) at (-1.65,2.82) {$\lambda_d=\lambda\,e^{\,s_\lambda z_d}$};
+  \node[box,minimum width=2.7cm] (g) at (1.65,2.82) {$g_d=g\,e^{\,s_g z'_d}$};
+  \node[box,minimum width=2.9cm] (C) at (0,1.05) {model curve $C_t$};
+  \node[box=measured,minimum width=2.9cm] (y) at (0,-.35) {reading $y_t$};
+  \node[box=people!80!black] (co) at (-2.75,1.05) {$C_\mathrm{out}$};
+  \node[box=people!80!black] (s) at (-2.75,-.35) {$\sigma,\ \rho$};
+  \node[box=measured] (o) at (2.75,1.05) {label $o_t$};
+  \draw[go] (L)--(l); \draw[go] (G)--(g);
+  \draw[go] (l.south)--($(C.north)+(-.7,0)$); \draw[go] (g.south)--($(C.north)+(.7,0)$);
+  \draw[go] (C)--(y); \draw[go] (co)--(C); \draw[go] (s)--(y); \draw[go] (o)--(C);
+\end{tikzpicture}
+\end{document}

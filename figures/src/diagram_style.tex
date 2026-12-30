@@ -1,0 +1,18 @@
+% The common look of the schematics. Compile one of them with: tectonic diagram_room.tex
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,newtxmath,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,decorations.pathreplacing}
+\definecolor{ink}{HTML}{1F2A37}\definecolor{soft}{HTML}{5D6875}\definecolor{panel}{HTML}{EAF0F7}
+\definecolor{model}{HTML}{1F5FA8}\definecolor{people}{HTML}{EDC65A}\definecolor{measured}{HTML}{7B8490}
+\definecolor{limit}{HTML}{8C2341}
+\color{ink}
+\tikzset{
+  every node/.style={font=\small},
+  small/.style={font=\footnotesize,text=soft,align=center},
+  box/.style={draw=#1,fill=#1!9,line width=.7pt,rounded corners=3pt,align=center,inner sep=5pt},
+  box/.default=model,
+  go/.style={-{Stealth[length=5.5pt,width=4.6pt]},line width=.9pt,draw=ink!80},
+}

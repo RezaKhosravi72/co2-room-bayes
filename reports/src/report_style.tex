@@ -1,0 +1,29 @@
+\documentclass[10pt,a4paper]{scrartcl}
+\usepackage[top=1.9cm,bottom=2.0cm,left=2.3cm,right=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[british]{babel}
+\usepackage{newtxtext,amsmath,newtxmath}
+\usepackage{graphicx,booktabs,microtype,xcolor,titlesec,enumitem,caption,tabularx,array}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../../figures/pdf/}}
+\definecolor{structure}{HTML}{0B3156}
+\setkomafont{disposition}{\normalfont\bfseries}
+\titleformat{\section}{\normalfont\large\bfseries\color{structure}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{structure}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{13pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\textfloatsep}{10pt plus 2pt}\setlength{\floatsep}{9pt plus 2pt}\setlength{\intextsep}{9pt plus 2pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt}\setlength{\belowdisplayskip}{6pt plus 2pt}
+\setlist{nosep,leftmargin=1.3em}
+\renewcommand{\arraystretch}{1.08}
+\renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.8}\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.75}
+\newcommand{\co}{CO\textsubscript{2}}
+\newcommand{\ph}{\ensuremath{\,\mathrm{h}^{-1}}}
+\newcommand{\cout}{\ensuremath{C_\mathrm{out}}}
+\newcommand{\flow}{\,m\textsuperscript{3}/h}
+\newcommand{\EN}{EN~16798\nobreakdash-1}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\term}[1]{\textit{#1}}
+\raggedbottom

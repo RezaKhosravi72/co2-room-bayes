@@ -1,0 +1,312 @@
+\input{report_style.tex}
+\hypersetup{pdftitle={The same CO2 model in three other rooms},pdfauthor={Reza Khosravi}}
+\begin{document}
+
+{\LARGE\bfseries\color{structure} The same \co{} model in three other rooms}\\[4pt]
+{\small Reza Khosravi \textbullet{} December 2026 \textbullet{} written after the submission \textbullet{} code: \code{co2\_count}, \code{co2\_bedroom}, \code{co2\_lab}}
+
+\vspace{4pt}
+\textbf{In brief.} The first office was one room in two weeks of winter. I applied the same model and the same code to three other public records: an office with a head count, a
+bedroom and a small laboratory. Only the settings changed. On the days that were not fitted the model beats a flat line in all three rooms, most clearly while people are present.
+A good score does not make the ventilation advice reliable. In the office with a head count the answer is usable but too precise. In the bedroom it needs a source of four to five adults, which is not
+plausible. In the laboratory the ventilation changes many times a day, and one rate per day cannot represent it. In a new room the first question is therefore which quantities the record can
+determine.
+
+\section{Four rooms}
+
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{rooms_one_day_each.pdf}
+\caption{One day with a high level in each room. Yellow: people in the room, as a label (office, bedroom) or as a number (head count, laboratory).}
+\label{fig:rooms}
+\end{figure}
+
+Figure~\ref{fig:rooms} shows one day of each record, and Table~\ref{tab:rooms} describes them. The bedroom reverses the rhythm of an office, because its people are there at night. In the laboratory the level moves up and down several times in a
+few hours.
+
+\begin{table}[h]
+\caption{The four records. A volume marked with * contains a guessed height, because the source gives only the floor area.}
+\label{tab:rooms}
+\small
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Office [1] & Office, head count [2] & Bedroom [3] & Laboratory [4]\\
+\midrule
+Volume (m\textsuperscript{3}) & 72.3 & 83* & 40* & 21.9\\
+One reading every & minute & 30 seconds & 15 minutes & minute\\
+People & label, 0 or 1 & number, 0 to 3 & label, 0 or 1 & number, 0 to 4\\
+Fitted & 9 days, February 2015 & 5 days, December 2017 & 6 days, January and February 2023 & 12 days, October and November 2025\\
+Predicted & the next 8 days & one afternoon and night in January 2018 & the last 36 hours, with one night & 3 later days\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The model and its settings}
+
+The model is the one of the first office. The room is one well-mixed zone, and its level follows
+\begin{equation}
+\frac{dC}{dt}=\lambda\,(\cout-C)+g\,o(t).
+\label{eq:model}
+\end{equation}
+Here $\lambda$ is the air-change rate, \cout{} is the level of the incoming air, and $g$ is the source. Between two readings the source is constant, and the exact step is
+\begin{equation}
+C_{k+1}=T_k+(C_k-T_k)\,e^{-\lambda\Delta t},\qquad T_k=\cout+\frac{g\,o_k}{\lambda}.
+\label{eq:step}
+\end{equation}
+A reading differs from the curve by an error with the variance $\sigma^2+\rho^2(C-\cout)^2$. The posterior comes from the No-U-Turn Sampler. The derivations are in the report on the first
+office (\code{2\_office\_report.pdf}).
+
+\textbf{A label and a head count.} With a label, $o$ is 0 or 1, and $g$ is the source of all people together. With a head count, $o$ is the number of people, and $g$ is the source of
+\emph{one} person. The balance $\lambda(\cout-C)+g\,o=0$ then says that each person raises the level of a long meeting by $g/\lambda$.
+
+\textbf{What had to change.} Table~\ref{tab:settings} lists the settings. The remaining priors are the same in all rooms. I use the source of one seated adult, 0.0052~litres per second [5], in all rooms. In ppm per hour it depends on the volume: 226 in the
+office with a head count, 468 in the bedroom and 855 in the laboratory. A small room reacts faster to the same person.
+
+\begin{table}[h]
+\caption{The settings that differ from the first office.}
+\label{tab:settings}
+\small
+\begin{tabularx}{\textwidth}{@{}l l l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+Setting & Head count & Bedroom & Laboratory & Reason\\
+\midrule
+prior median of $g$ & 1 adult & 1.5 adults & 1 adult & with a head count, $g$ is one person\\
+a day starts at & 06:00 & 12:00 & 05:00 & a night, or a morning, must stay in one day\\
+a rate for each day & no & yes & yes & only two fitted days of the head count have people\\
+predicted & last 2 days & last 2 days & second file & the first two records have only one file\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{How a prediction is judged.} It is good if it is within 25\,\% of the reading. I compare it with a flat line at \cout, the model with nobody in the room.
+
+\section{The office with a head count}
+
+\textbf{The question.} What does a head count add, and how much more air does the worst day need?
+
+\subsection{The record}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{count_data.pdf}
+\caption{The record of the office with a head count. The gaps in the axis are times without data.}
+\label{fig:cdata}
+\end{figure}
+
+People are in the room on only three days: 22 and 23~December and 10~January (Fig.~\ref{fig:cdata}). The first two are fitted, together with the empty days of Christmas. The third is predicted. The empty room reads 350 to 370~ppm in December and 345~ppm in January. The global mean was 405~ppm in 2017 [6], so this sensor probably reads about 50~ppm too low.
+
+\subsection{Why one rate for all days}
+
+In the first office each day has its own rate. Here this fails, for a reason that can be read from the equation. In an empty room at the level of the incoming air, $o=0$ and $C=\cout$, so
+\[\frac{dC}{dt}=\lambda\,(\cout-\cout)+0=0\quad\text{for every }\lambda.\]
+All rates give the same flat curve (Fig.~\ref{fig:cempty}, left and middle). An empty day does not say anything about its rate: the rate is not \term{identifiable} from it.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{count_empty_days.pdf}
+\caption{Left and middle: the model curve for three rates, with two people and with nobody. Right: the fitted rates of a model with a rate for each day (median and 90\,\% interval, logarithmic axis).}
+\label{fig:cempty}
+\end{figure}
+
+Three of the five fitted days are empty. With a rate for each day the two working days get 0.72 and 0.77 per hour, but two empty days get rates below 0.01 (Fig.~\ref{fig:cempty}, right). The sensor drifts by a few ppm
+on these days, and a very slow approach can follow such a drift. These rates describe the sensor, not the ventilation. They still pull the typical rate down to 0.19 per hour, and a new day takes its rate
+from this population. The result is a prediction with only 17\,\% good readings.
+
+All checks of the sampler pass in this fit too. They say that the posterior was computed correctly, not that the model suits the data. With only two informative days a population of days cannot be learned, so I use one rate and one source for all days.
+
+\subsection{The fit}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{count_fit.pdf}
+\caption{The two fitted days with people, and the model with one rate for all days.}
+\label{fig:cfit}
+\end{figure}
+
+The curve follows both days, but its highest level is 996~ppm and the sensor reached 1270 (Fig.~\ref{fig:cfit}). The mean distance is 16~ppm in the empty room and 78~ppm in the occupied room. Table~\ref{tab:cpost} gives the posterior. The largest
+$\hat R$ is 1.001, the smallest effective sample size is 2262, and there are no divergences.
+
+\begin{table}[h]
+\caption{The posterior for the office with a head count (median, 90\,\% interval).}
+\label{tab:cpost}
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parameter & Posterior & In words\\
+\midrule
+rate $\lambda$ (per hour) & 0.66 (0.63 to 0.69) & similar to the first office\\
+incoming air \cout{} (ppm) & 355 (355 to 356) & the reading of this sensor in the empty room\\
+source $g$ (ppm per hour) & 161 (149 to 173) & one person, 0.7 of the seated adult of [5]\\
+constant error $\sigma$ (ppm) & 3.1 (2.8 to 3.3) & a very steady empty room\\
+growing error $\rho$ & 0.35 (0.32 to 0.39) & a typical error of about a third of the excess\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Is the source plausible?} One person raises a long meeting by $g/\lambda=244$~ppm. The source of 0.7 adults has a sensible size. The volume contains a guessed height, and the source in adults is proportional to it, so I do not read more into the
+difference from one adult.
+
+\textbf{Does the rate agree with the evenings?} Not well. After the last person has left, the excess falls as $e^{-\lambda t}$, and the slope of its logarithm is the rate. A line through each evening gives about 0.8 per hour, and the fit gives 0.66 (Fig.~\ref{fig:cev}).
+The points also bend. The slope is 0.5 to 0.6 per hour in the first hour and above 1.1 at the end, so even one evening does not have one constant rate. Perhaps the air exchange changes, or the air of the room is not well mixed. The 90\,\% interval of the fit, 0.63 to 0.69, does not contain this uncertainty.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.74\textwidth]{count_evenings.pdf}
+\caption{The logarithm of the excess on the two evenings, with the straight line through the points (red) and the slope of the fit (blue, dashed).}
+\label{fig:cev}
+\end{figure}
+
+\subsection{The day that was not fitted}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{count_prediction.pdf}
+\caption{The prediction for 10 January. Left: one rate for all days. Middle: a rate for each day. Right: the end of the night, with a finer axis. Dashed: the flat line.}
+\label{fig:cpred}
+\end{figure}
+
+With one rate the prediction follows the afternoon of 10~January (Fig.~\ref{fig:cpred}, left). Of all readings, 96\,\% are within 25\,\% (Table~\ref{tab:cweek}). In the occupied room it is 74\,\% against 25\,\% for the flat line. The second comparison matters more, since in the empty room the flat line alone is already right for almost 90\,\% of the readings.
+
+\begin{table}[h]
+\caption{The days that were not fitted: share of the readings within 25\,\%, and inside the 90\,\% band. In the second row the flat line lies 3~ppm higher.}
+\label{tab:cweek}
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{within 25\,\%: all} & \multicolumn{2}{c}{within 25\,\%: occupied} & in the band\\
+ & model & flat line & model & flat line & all\\
+\midrule
+one rate for all days & 96\,\% & 79\,\% & 74\,\% & 25\,\% & 24\,\%\\
+a rate for each day & 17\,\% & 79\,\% & 7\,\% & 29\,\% & 36\,\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The band is wrong in the empty room.} It covers 78\,\% of the occupied readings, but only 15\,\% of the empty ones. At the end of the night the model expects 351 to 361~ppm, and the sensor reads 345 (Fig.~\ref{fig:cpred}, right). The model learned in
+December that an empty room moves by a few ppm, and it has one value of \cout{} for all days. Two weeks later the sensor or the incoming air had moved by 10~ppm. For the ventilation decision this does not matter. It shows that $\sigma$ describes the scatter within
+some days, not the change between weeks.
+
+\subsection{22 December with more air}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{count_more_air.pdf}
+\caption{Left: the measured level of 22~December, and the replay with $\Delta\lambda=0.40\ph$. Right: the mean recovered source for each number of people. Dashed: the fitted source $g\,o$.}
+\label{fig:cair}
+\end{figure}
+
+The highest measured level is 1270~ppm, and the level is above 1000~ppm for two hours. As in the first office, I solve Eq.~(\ref{eq:step}) for the source that reproduces the measured curve, keep it, and run the day again with more
+air. With 90\,\% probability the day stays below 1000~ppm with 0.40 more air changes per hour, which is 34\flow{} (Fig.~\ref{fig:cair}, left; all flows are rounded up). Late in the evening the replay falls below the incoming air for a short time. There the measured level falls faster than the fitted rate allows, so the recovered source becomes negative. The peak decides the answer, and it is not affected.
+
+\textbf{The recovered source can be checked here.} The calculation uses the rate and the incoming air of the fit, but not the head count itself, so the two can be compared. The source is close to zero with nobody in the room and rises with every person (Fig.~\ref{fig:cair}, right). With the
+rate of the evenings, 0.81, the picture is the same: 0.1, 0.9, 1.8 and 3.1 adults for 0 to 3 people. With three people the source lies above the fitted line. This is the reason why the fitted curve misses the peak.
+
+\textbf{The answer is less certain than the calculation says.} At an increase of 0.38, 20\,\% of the draws stay below the limit, and at 0.40 almost all do. Such precision is not real. The sensor probably reads 50~ppm too low, so a true level of 1000~ppm would be shown as 950. And the rate is not known better than the slopes of the evenings. Over one hour they go from 0.50 to 1.32 per hour. Figure~\ref{fig:cass} shows the answer under these changes. It goes from 0.33 to 0.84. My advice would be 0.57, about 48\flow, for the mean rate of the evenings and
+a sensor that reads too low, together with a check of the sensor and a measurement after the change.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.94\textwidth]{count_assumptions.pdf}
+\caption{The answer for 22~December when one assumption or two are changed. The slowest and the fastest rate are the smallest and the largest slope over one hour of the two evenings, as long as the excess is above 80~ppm.}
+\label{fig:cass}
+\end{figure}
+
+\textbf{Is this normal ventilation?} With this advice the total rate would be $0.81+0.57\approx1.4$ per hour. The design flow of category~II of \EN{} is 1.75 per hour for three people in this room [7]. So the advice stays below normal design ventilation.
+
+\textbf{Limits of this room.} Two days with people are fitted, and one afternoon is predicted. The height is a guess, so the flow in cubic metres is uncertain in the same proportion. The rate per hour does not depend on it.
+
+\section{The bedroom}
+
+\textbf{The question.} Does the method work when people are present at night and only a label is known?
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{bedroom_nights.pdf}
+\caption{Left: the nights of 30 and 31~January, coloured by day, for two ways to cut a day. Right: the fitted source of each day, in seated adults (median and 90\,\% interval).}
+\label{fig:bnights}
+\end{figure}
+
+\textbf{A day must contain one whole night.} With a start at 06:00, as in the offices, one ``day'' holds the end of one night and the start of the next (Fig.~\ref{fig:bnights}, left). The two nights can be very different, but they must share one rate and one source. The chains then
+disagree, with $\hat R=1.53$. With a start at 12:00 each night is whole, and $\hat R$ is 1.003.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{bedroom_fit.pdf}
+\caption{The bedroom: the fitted nights and the predicted night. Yellow: the label says that the room is occupied.}
+\label{fig:bfit}
+\end{figure}
+
+\textbf{The result.} On the predicted days 84\,\% of the readings are within 25\,\%, against 59\,\% for the flat line, and 75 against 19\,\% while the room is occupied (Fig.~\ref{fig:bfit}). The band contains 99\,\% of the readings. This is not a sign of a good model. The nights are so different that the
+band of a new night is very wide, and a wide band contains nearly everything. The score is also weak evidence. It comes from one night, which holds 45 of the 48 occupied readings, and this night was an ordinary one with a peak of 1084~ppm. For a night like 30~January the same prediction would fail.
+
+\textbf{The answer is not reliable.} For 30~January, the worst night, the code gives 3.90 more air changes per hour, or 156\flow. But the fitted source of this night is 3.8 seated adults (Fig.~\ref{fig:bnights}, right), and the recovered source reaches almost five. This is not plausible in a bedroom of
+16~m\textsuperscript{2}. A likely cause can be read from the balance. Near the end of the night the level is almost constant, so
+\[g\approx\lambda\,(C-\cout).\]
+This level fixes only the ratio $g/\lambda$. The rate comes from the two changes, the rise in the evening and the fall in the morning, and they do not agree. The rise alone gives 0.7 to 1.0 per hour, depending on the hours that are used, and the fall gives 1.1 to 1.3. Perhaps a door or a window was opened in
+the morning. The fit gives one rate to the whole night, 1.36 per hour. If this is too high for the hours of sleep, the source is too high by the same factor, and so is the extra air:
+\[\Delta\lambda=\frac{g}{1000-\cout}-\lambda\approx\lambda\,\frac{C-1000}{1000-\cout}.\]
+
+A calculation by hand shows the size of the effect. Two seated adults, $g=936$~ppm per hour, keep the level near 2150~ppm if
+\[\lambda=\frac{936}{2150-481}\approx0.56\ph.\]
+With this rate the recovered source stays near two adults from midnight to 08:00, so the record does not contradict it. Below 1000~ppm the total rate must be $936/(1000-481)\approx1.80\ph$. The increase is then about 1.2\ph{} or 50\flow, far below the result of the code. A sleeping adult gives less \co{} than a seated one, so for two
+people this is an upper value. The record needs one more fact before it can support a decision: the number of people, or the state of the door.
+
+\section{The laboratory}
+
+\textbf{The question.} What happens when the ventilation changes during the day?
+
+The record contains something that the other rooms do not have: the measured supply air flow. Divided by the volume, it is the air-change rate of the ventilation system,
+\[\lambda(t)=\frac{3.6\,q(t)}{V},\qquad q\text{ in litres per second},\quad V\text{ in m}^3.\]
+Air through the door and through leaks is not measured and comes on top.
+
+\textbf{The score is good.} The model with a rate for each day has 88\,\% good predictions, against 19\,\% for the flat line, and the band covers 91\,\%. The source of one person is 0.8 adults. By the numbers of the first office this would be a success.
+
+\textbf{The rate is wrong.} On 16~October the model uses 2.4 air changes per hour. The measured rate of that day goes from 0 to 9.3 (Fig.~\ref{fig:lab}, left). The model curve passes through the middle of the measured one and misses most of its peaks and valleys. The answer of the code, 4.53 more air changes per hour or
+100\flow, belongs to a constant rate that this room did not have.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{laboratory.pdf}
+\caption{The laboratory. Left: the level on 16~October, the measured air flow as a rate, and the number of people. Right: mean distance to the readings on the predicted days, for two simple versions of the model.}
+\label{fig:lab}
+\end{figure}
+
+\textbf{The repair is to use the measurement.} I compared two simple versions, fitted by least squares without priors. The first has one constant rate and three unknowns, $\lambda$, \cout{} and $g$. The second takes the measured rate at every reading and has two unknowns, \cout{} and $g$. On the predicted days the mean distance falls from 103 to
+60~ppm, with one unknown less (Fig.~\ref{fig:lab}, right). So the measured flow belongs in the model of this room before anyone uses it for advice. The next step would be the full Bayesian model with this flow. I did not make it.
+
+\section{What the method can say in a new room}
+
+\begin{table}[h]
+\caption{The four rooms side by side. The numbers of the first office are from the run in the repository. The last line is my judgement.}
+\label{tab:all}
+\small
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Office & Office, head count & Bedroom & Laboratory\\
+\midrule
+Within 25\,\%, all: model (flat line) & 53\,\% (42\,\%) & 96\,\% (79\,\%) & 84\,\% (59\,\%) & 88\,\% (19\,\%)\\
+Within 25\,\%, occupied: model (flat line) & 51\,\% (13\,\%) & 74\,\% (25\,\%) & 75\,\% (19\,\%) & 89\,\% (5\,\%)\\
+Inside the 90\,\% band & 45\,\% & 24\,\% & 99\,\% & 91\,\%\\
+Increase for the worst day (per hour) & 1.32 & 0.40 & 3.90 & 4.53\\
+What stands against it & the air exchange by day is assumed & the sensor offset and the evening rate & a source of four to five adults & the ventilation is not constant\\
+Usable for advice & yes, with the limits stated & only as a range, 0.33 to 0.84 & no & no\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{The score and the advice are different things.} The two rooms with the least reliable answers have better scores than the first office (Table~\ref{tab:all}). A score tests the level. The advice needs the rate and the source separately, and a record can
+fix their ratio well while it says little about each of them.
+
+\textbf{What the record must contain.}
+\begin{itemize}
+\item \textbf{For the rate:} a change of the level under constant conditions, or a measured air flow. The change can be a decay in an empty room, or a rise with a constant number of people. A room that is empty all day, or occupied at a constant level all day, does not determine it.
+\item \textbf{For the source:} people, and the volume of the room. A label gives the sum of all people. A head count gives one person, which can be compared with the literature.
+\item \textbf{For the differences between days:} several days with people. Two are not enough.
+\item \textbf{For a prediction:} the same conditions as in the fitting days. A door, a window or a drifting sensor changes them, and none of the first three records contains this information.
+\end{itemize}
+
+\textbf{The order I would follow in a new room.} First plot the record by day, and decide where a day starts. Then fit one rate for all days, and add a rate for each day only if several days have people. Then make the checks that found the problems above: the rate against the evening decay, the source in adults, and the unseen days split by occupied and empty.
+The laboratory passes all of these that can be made there. Its problem shows only inside a day, so also compare the peaks and valleys of the curve with the readings. Only after that is the question about more air worth asking.
+
+\section*{References}
+{\small\raggedright
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em]
+\item L.~M. Candanedo, V.~Feldheim, Accurate occupancy detection of an office room from light, temperature, humidity and \co{} measurements using statistical learning models, \textit{Energy and Buildings} 112 (2016) 28--39.
+Data: doi:10.24432/C5X01N, CC~BY~4.0.
+\item A.~P. Singh, S.~Chaudhari, Room Occupancy Estimation, UCI Machine Learning Repository, doi:10.24432/C5P605, CC~BY~4.0.
+\item K.~H. Andersen, H.~Johra, A.~Marszal-Pomianowska, P.~K. Heiselberg, H.~N. Knudsen, Dataset of room-level indoor environmental quality measurements and occupancy ground truth for five residential apartments in Denmark, Zenodo (2024), \mbox{doi:10.5281/zenodo.10761326}, CC~BY~4.0.
+\item J.~Mikala, Y.~Xu, M.~Huotari, Indoor occupancy ground truth dataset with variable ventilation, Zenodo (2026), \mbox{doi:10.5281/zenodo.18299691}, CC~BY~4.0.
+\item A.~Persily, L.~de~Jonge, Carbon dioxide generation rates for building occupants, \textit{Indoor Air} 27 (2017) 868--879.
+\item NOAA Global Monitoring Laboratory, global mean \co.
+\item \EN:2019, category~II, low-polluting building. I took the two numbers from a guidance document of REHVA (Health-based target ventilation rates, 2023, p.~4) and did not read the standard itself.
+\end{enumerate}}
+\end{document}
