@@ -1,0 +1,41 @@
+% the same section for the bedroom, the head count and the laboratory
+\section{The model}
+
+\subsection{The balance of the room}
+
+The model is the one of the first office [1]. The room is one well-mixed zone (Fig.~\ref{fig:room}). Its \co{} level $C$ follows
+\begin{equation}
+\frac{dC}{dt}=\lambda\,(\cout-C)+g\,o(t).
+\label{eq:model}
+\end{equation}
+\begin{itemize}
+\item $\lambda$ is the \term{air-change rate}. It says how many room volumes of fresh air enter per hour.
+\item \cout{} is the level of the incoming air.
+\item $g$ is the \term{source}. It says how fast people alone would raise the level, in ppm per hour.
+\item $o(t)$ says whether people are present, or how many.
+\end{itemize}
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=.78\columnwidth]{diagram_room.pdf}
+\caption{The room as one well-mixed zone. The same flow $Q$ enters and leaves, and $\lambda=Q/V$.}
+\label{fig:room}
+\end{figure}
+
+\subsection{From one reading to the next}
+
+Between two readings, $k$ and $k+1$, the source is constant. So the level moves towards a fixed target $T_k$:
+\begin{equation}
+C_{k+1}=T_k+(C_k-T_k)\,e^{-\lambda\Delta t},\qquad T_k=\cout+\frac{g\,o_k}{\lambda}.
+\label{eq:step}
+\end{equation}
+Here $\Delta t$ is the time between them. The step is exact. Its derivation is in the first report (\code{office\_report.pdf}).
+
+\subsection{How the model is fitted}
+
+A reading differs from the curve by an error. Its variance is $\sigma^2+\rho^2(C-\cout)^2$. The first part, $\sigma$, is constant. The second part, with the factor $\rho$, grows with the \term{excess} $C-\cout$, the part of the level that people have added.
+
+The No-U-Turn Sampler draws from the \term{posterior}. This is the distribution of the parameters after the readings are seen. Each draw is one plausible set of all parameters.
+
+\subsection{How a prediction is judged}
+
+A prediction is good if it is within 25\,\% of the reading. I compare the model with a flat line at \cout. The flat line assumes that nobody ever comes.

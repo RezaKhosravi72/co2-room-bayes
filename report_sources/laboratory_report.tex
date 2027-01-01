@@ -1,0 +1,119 @@
+\input{report_style.tex}
+\hypersetup{pdftitle={The same CO2 model in a small laboratory},pdfauthor={Reza Khosravi}}
+\begin{document}
+
+\reporttitle{The same \co{} model in a small laboratory}{A good score with a wrong rate}
+{Reza Khosravi \textbullet{} December 2026 \textbullet{} code: \code{co2\_lab.py}}
+{I applied the model and the code of the first office to the public record of a small laboratory. Only the settings changed. The prediction is good. But the ventilation of this room changes many times a day, and one rate per day cannot represent it. So the answer on more fresh air cannot be used. The record contains the measured air flow, and this flow repairs a simple version of the model.}
+{\result{88\,\% against 19\,\%}{of the predicted readings are within 25\,\%, by the model and by a flat line.}
+\result{2.4 per hour}{is the fitted rate of 16~October. The measured rate of this day goes from 0 to 9.3.}
+\result{103 to 60~ppm}{is how far the mean distance to the readings falls, when a simple model uses the measured air flow.}}
+
+\section{The question}
+
+\subsection{A room with changing ventilation}
+
+The model gives each day one air-change rate. What happens when the ventilation changes during the day?
+
+\subsection{Four questions about a model}
+
+\input{four_topics.tex}
+
+\input{the_model.tex}
+
+\section{The room}
+
+\subsection{The record and the settings}
+
+The record is public [2]. Table~\ref{tab:room} lists the settings. The remaining priors are those of the first office.
+
+\begin{table}[!htb]
+\caption{The record and the settings.}
+\label{tab:room}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}>{\RaggedRight\arraybackslash}p{2.2cm} >{\RaggedRight\arraybackslash}X@{}}
+\toprule
+Volume & 21.9~m\textsuperscript{3}\\
+One reading every & minute\\
+People & a number, 0 to 4\\
+Fitted & 12 days, October and November 2025\\
+Predicted & 3 later days, from a second file\\
+Prior median of $g$ & one seated adult, 0.0052 litres per second [3], which is 855~ppm per hour in this room\\
+A day starts at & 05:00, because a morning must stay in one day\\
+Rate and source & one for each day\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{The number of people is known}
+
+In the first office, $o$ is a label, 0 or 1, and $g$ is the source of all people together. Here $o$ is the number of people, and $g$ is the source of \emph{one} person. In a long meeting, each person raises the level by $g/\lambda$.
+
+\subsection{The air flow is measured}
+
+This record contains the supply air flow $q$. The other rooms of this repository do not have it. Divided by the volume, the flow is the air-change rate of the ventilation system:
+\[\lambda(t)=\frac{3.6\,q(t)}{V}.\]
+Here $q$ is in litres per second, and $V$ is in m\textsuperscript{3}. The factor 3.6 turns litres per second into m\textsuperscript{3} per hour. Air through the door and through leaks is not measured. It comes on top.
+
+\section{The score is good, and the rate is wrong}
+
+\subsection{The score}
+
+With a rate for each day, the sampler passes its checks, and 88\,\% of the predictions are good. The flat line reaches 19\,\%. The 90\,\% band covers 91\,\% of the readings. The source of one person is 0.8 adults, which is plausible. By the numbers of the first office, this would be a success.
+
+\subsection{The rate}
+
+\topic{identifiability} On 16~October, the model uses 2.4 air changes per hour. The measured rate of that day goes from 0 to 9.3 (Fig.~\ref{fig:day}).
+
+One constant number cannot represent this. The model curve passes through the middle of the measured one. It misses most of the peaks and valleys. So the fitted rate does not show how the ventilation changes.
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=\columnwidth]{lab_day.pdf}
+\caption{16~October. Top: the \co{} level. Middle: the measured air flow as a rate, and the rate of the model. Bottom: the number of people.}
+\label{fig:day}
+\end{figure}
+
+\subsection{The answer on more air}
+
+\topic{counterfactual} To keep 16~October below 1000~ppm with 90\,\% probability, the code gives 4.53 more air changes per hour, or 100\flow. This number belongs to a constant rate that this room did not have. So it cannot be used.
+
+\section{The repair: use the measured air flow}
+
+\subsection{Two simple versions}
+
+I compared two simple versions of the model. Both are fitted by least squares, without priors.
+\begin{itemize}
+\item The first has one constant rate. It has three unknowns: $\lambda$, \cout{} and $g$.
+\item The second takes the measured rate at every reading. It has two unknowns: \cout{} and $g$.
+\end{itemize}
+
+\subsection{The result}
+
+On the predicted days, the mean distance to the readings falls from 103 to 60~ppm (Fig.~\ref{fig:repair}). The better version has one unknown less. So the measured flow belongs in the model of this room before anyone uses it for advice.
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=.82\columnwidth]{lab_repair.pdf}
+\caption{The mean distance to the readings on the predicted days, for the two simple versions.}
+\label{fig:repair}
+\end{figure}
+
+The next step would be the full Bayesian model with this flow. I did not make it.
+
+\section{What matters most}
+
+\card{sensitivity}{The level inside a day depends on the air flow. The peaks and valleys show this, and the total score does not.}
+
+\card{identifiability}{A good score and passed checks do not prove that the rate is right. Here the measured air flow shows the error.}
+
+\card{design}{Record the supply air flow wherever it is possible. One measured quantity replaces one unknown.}
+
+\card{counterfactual}{Advice on more air needs the true rate of each hour. A model with one rate per day cannot give it for this room.}
+
+\section*{References}
+{\footnotesize\raggedright
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em]
+\item L.~M. Candanedo, V.~Feldheim, Accurate occupancy detection of an office room from light, temperature, humidity and \co{} measurements using statistical learning models, \textit{Energy and Buildings} 112 (2016) 28--39.
+\item J.~Mikala, Y.~Xu, M.~Huotari, Indoor occupancy ground truth dataset with variable ventilation, Zenodo (2026), \mbox{doi:10.5281/zenodo.18299691}, CC~BY~4.0.
+\item A.~Persily, L.~de~Jonge, Carbon dioxide generation rates for building occupants, \textit{Indoor Air} 27 (2017) 868--879.
+\end{enumerate}}
+\end{document}

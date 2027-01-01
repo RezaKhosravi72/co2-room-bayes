@@ -1,0 +1,281 @@
+\input{report_style.tex}
+\hypersetup{pdftitle={The same office with the two weeks swapped},pdfauthor={Reza Khosravi}}
+\begin{document}
+
+\reporttitle{The same office with the two weeks swapped}{What the model needs from its fitting week}
+{Reza Khosravi \textbullet{} December 2026 \textbullet{} code: \code{co2\_swap}}
+{In the first report, the model learns from the first week and predicts the later one. Here the two weeks change places. The code stays the same, but the result does not. In the later week, the empty room does not return to the same level every night. So the fit fails its checks, and I do not trust its advice.}
+{\result{1641 divergences}{in the fit of the later week. A divergence is a step of the sampler that went wrong. The usual limit is zero.}
+\result{24\,\% against 19\,\%}{of the first week is predicted within 25\,\%, by the model and by a flat line.}
+\result{58\flow{} more air}{is the answer of the code for 17~February. I do not trust it, because its source is less than half a person.}}
+
+\section{The question}
+
+\subsection{Why I swap the weeks}
+
+A model that describes the room should give similar numbers from both weeks. The swap tests this. The fit uses the 9752 readings of 11 to 18~February [1]. The 10\,808 readings of 2 to 10~February are only predicted.
+
+Two settings change: the names of the fitted files and of the predicted files. The priors, the model and the criterion stay the same. A prediction is good if it is within 25\,\% of the reading.
+
+\subsection{The model in one equation}
+
+The room is one well-mixed zone. Its \co{} level $C$ follows
+\begin{equation}
+\frac{dC}{dt}=\lambda\,(\cout-C)+g\,o(t).
+\label{eq:model}
+\end{equation}
+\begin{itemize}
+\item $\lambda$ is the \term{air-change rate}. It says how many room volumes of fresh air enter per hour.
+\item \cout{} is the level of the incoming air.
+\item $g$ is the \term{source}. It says how fast people alone would raise the level, in ppm per hour.
+\item $o(t)$ is the label. It is 1 while the room is occupied, and 0 otherwise.
+\end{itemize}
+Each day has its own rate and its own source. All days share one \cout. The derivations are in the first report (\code{office\_report.pdf}).
+
+\subsection{Four questions about a model}
+
+\input{four_topics.tex}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{swap_weeks.pdf}
+\caption{All readings of both weeks without the spikes. Dashed: the level of the incoming air that the model learns from this week. Yellow: the label says that the room is occupied.}
+\label{fig:weeks}
+\end{figure*}
+
+\section{The two weeks are not alike}
+
+\subsection{The nights}
+
+In the first week, the level falls back to 430 to 480~ppm in every night. In the later week, it stays above 480~ppm (Fig.~\ref{fig:weeks}). In the last night it is far above 1000~ppm (Fig.~\ref{fig:nights}).
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=.88\columnwidth]{swap_nights.pdf}
+\caption{The median level of the empty room in each night. Dashed: the incoming air of the first week.}
+\label{fig:nights}
+\end{figure}
+
+\subsection{Why the model cannot follow the later week}
+
+From Sunday, 15~February, the level rises with nobody in the room. The model cannot describe this. With $o=0$, Eq.~(\ref{eq:model}) only moves the level towards \cout. And \cout{} is one number for the whole week.
+
+\subsection{The likely reason is the door}
+
+The data paper reports that the door was mostly open in this file, and mostly closed in the other two [1]. Air from the corridor could explain the rise. But nobody measured it.
+
+In the last night, the label may also be wrong.
+
+\section{Task 1: the fit}
+
+\subsection{The sampler fails its checks}
+
+Table~\ref{tab:checks} shows the checks. The four chains of the sampler do not agree. So the draws do not describe the \term{posterior} well, the distribution of the parameters after the readings are seen.
+
+I also made a slower run. It had twice the tuning steps and a target acceptance of 0.99. It fails too, with 1501 divergences, and it gives the same answer for 17~February. So the setting of the sampler is probably not the cause.
+
+The numbers of this fit come from draws that failed these checks. I use them only to show what goes wrong.
+
+\begin{table}[!htb]
+\caption{The checks of the sampler, and the mean distance between the curve and the fitted readings. $\hat R$ compares the four chains. ESS: the smallest effective sample size.}
+\label{tab:checks}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & limit & first week & later week & later week, one rate\\
+\midrule
+largest $\hat R$ & 1.01 & 1.00 & 1.06 & 1.00\\
+ESS & 400 & 1230 & 45 & 2130\\
+divergences & 0 & 0 & 1641 & 0\\
+distance (ppm) & & 35 & 88 & 232\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The rates are not only ventilation}
+
+In the first week, the rates of the days lie between 0.35 and 1.26 per hour. In the later week, they run from 0.01 to 7.5 (Fig.~\ref{fig:rates}). The ventilation of one office does not change by such a factor from day to day. The rates absorb what the model leaves out.
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=\columnwidth]{swap_rates.pdf}
+\caption{The fitted rate of each day (median and 90\,\% interval, logarithmic axis).}
+\label{fig:rates}
+\end{figure}
+
+\subsection{The rate of 17 February}
+\label{sec:rate17}
+
+\topic{identifiability} In the first week, the evenings determine the rate. The people leave, and the level decays towards \cout. The speed of the decay is the rate.
+
+The evening of 17~February has no such decay. The level stays high after the last person has left. In Eq.~(\ref{eq:model}), only a rate near zero keeps \co{} in an empty room. So the fit chooses 0.02 per hour. This number describes the missing part of the model, not the ventilation.
+
+\subsection{The incoming air is too high}
+
+The model learns $\cout=606$~ppm. This is a compromise between the low and the high nights. The first week gives 443~ppm.
+
+\subsection{A simpler model passes the checks and is worse}
+
+With one rate and one source for all days, the sampler works. But the curve misses the readings by 232~ppm on average. The checks test the computation. They do not test whether the model suits the room.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{swap_prediction.pdf}
+\caption{The first week, predicted from the later one. The prediction is the median. The band goes beyond the axis. Flat line: \cout.}
+\label{fig:prediction}
+\end{figure*}
+
+\section{Task 2: the first week, predicted}
+
+\subsection{The empty room decides the score}
+
+The model expects about 606~ppm or more in the empty room (Fig.~\ref{fig:prediction}). The room was at about 440. The error is at least
+\[\frac{606-440}{440}\approx38\,\%.\]
+This is more than the criterion allows. The room is empty in 75\,\% of the minutes, so the total is only 24\,\% (Fig.~\ref{fig:scores}).
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=\columnwidth]{swap_scores.pdf}
+\caption{Share of the minutes in which a prediction is within 25\,\% of the reading.}
+\label{fig:scores}
+\end{figure}
+
+\subsection{A high score that means little}
+
+In the occupied minutes, 72\,\% of the predictions are good. This is more than in the first direction (Table~\ref{tab:both}). There are two reasons to be careful.
+\begin{itemize}
+\item The level is high in these minutes. So an error of 160~ppm in the incoming air is a smaller share of the reading.
+\item The prediction gives every full working day a similar peak, near 1100~ppm. The real peaks go up to 2028~ppm.
+\end{itemize}
+
+\subsection{The band says almost nothing}
+
+The band contains almost all occupied readings. But it is about 2200~ppm wide. So it allows almost any level.
+
+\begin{table}[!htb]
+\caption{Both directions side by side. In brackets: the flat line. The numbers of the first direction are from the run in the repository.}
+\label{tab:both}
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & first week & later week\\
+ & fitted & fitted\\
+\midrule
+within 25\,\%, all minutes & 53\,\% (42\,\%) & 24\,\% (19\,\%)\\
+within 25\,\%, occupied & 51\,\% (13\,\%) & 72\,\% (24\,\%)\\
+within 25\,\%, empty & 53\,\% (50\,\%) & 9\,\% (17\,\%)\\
+inside the 90\,\% band, occupied & 76\,\% & 100\,\%\\
+width of the band, occupied (ppm) & 1280 & 2200\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Task 3: 17 February with more air}
+
+\subsection{The calculation}
+
+\topic{counterfactual} The day with the highest level is now 17~February, with 1843~ppm. (On 18~February, the label shows only nine minutes with people.) What would this day have looked like with more fresh air?
+
+The calculation is that of the first report. The code recovers the source that reproduces the measured curve. It keeps this source, and it runs the day again with more air. The answer is the smallest increase that keeps the level below 1000~ppm with 90\,\% probability.
+
+It is 0.79 per hour, or 58\flow{} (Fig.~\ref{fig:replay}).
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=.9\columnwidth]{swap_replay.pdf}
+\caption{17~February as measured, and the replay with 58\flow{} more air (median).}
+\label{fig:replay}
+\end{figure}
+
+\subsection{First doubt: the worse day needs less air}
+
+On 17~February the level is above 1000~ppm for 19~hours. On 9~February it was 10 hours. Yet the worse day seems to need less air, 58 instead of 96\flow.
+
+\subsection{Second doubt: the night}
+
+In the night, the replay falls below 300~ppm. No air that could enter is so low. The recovered source is negative there. So the model does not describe this night.
+
+\subsection{Third doubt: less than half a person}
+
+Equation~(\ref{eq:model}) can be solved for the source. While people are present, it is the rise of the level plus what the air removes. Averaged over the occupied hours, the level rises by about 94~ppm per hour. It lies about 624~ppm above the incoming air. So
+\begin{equation}
+g=94+\lambda\times624.
+\label{eq:source}
+\end{equation}
+With $\lambda=0.02\ph$, this is about 106~ppm per hour. One seated adult gives 259~ppm per hour in this room [2]. So the source is only 0.4 adults. But the room was occupied, so at least one person was there.
+
+For one adult, Eq.~(\ref{eq:source}) needs
+\[\lambda=\frac{259-94}{624}\approx0.26\ph.\]
+The answer of the code belongs to a room that is almost sealed and holds less than half a person. This was not the room of 17~February.
+
+\subsection{What the answer depends on}
+
+\topic{sensitivity} Two unknowns influence the answer: the number of people and the level of the incoming air. I repeated the calculation for one and for two adults, and for two levels of the incoming air (Table~\ref{tab:open} and Fig.~\ref{fig:answers}). The balance then gives the rate.
+
+\begin{table}[!htb]
+\caption{The extra air that 17~February needs, in m\textsuperscript{3}/h.}
+\label{tab:open}
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Incoming air & one adult & two adults\\
+\midrule
+606~ppm, from this fit & 132 & 273\\
+443~ppm, from the first week & 58 & 114\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Together, the two unknowns change the answer by a factor of more than four. One or two adults are plausible. The fitted sources of the first week lie between 1.2 and 2.6 adults.
+
+Why does cleaner incoming air help? Near the limit, each cubic metre of fresh air removes an amount proportional to $1000-\cout$. Cleaner air removes more, so less of it is needed.
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=.84\columnwidth]{swap_answers.pdf}
+\caption{The extra air that 17~February needs, against the number of people, for two levels of the incoming air. Diamond: the answer of the code. The orange line bends, because above about 1.5 adults the highest level of the replay comes after midnight.}
+\label{fig:answers}
+\end{figure}
+
+The 58\flow{} of the code lies at the lower end of this range, but for the wrong reason. It combines two errors: too few people, and incoming air that is probably too high. The two errors partly cancel.
+
+\subsection{Why 9 February is different}
+
+On the evening of 9~February, the level falls along a clear exponential. The slope alone gives 0.52 per hour, and the fit gives 0.51. The nights fix the incoming air at 443~ppm.
+
+So both quantities that are open on 17~February are known on 9~February. That answer still depends on the assumptions that the first report names.
+
+\section{What to measure next}
+
+\subsection{Three measurements}
+
+\topic{design} Three measurements would settle the question.
+\begin{enumerate}
+\item The number of people. It gives the source.
+\item The supply air flow. It gives the rate of the ventilation system.
+\item The \co{} level of the air that enters, for example in the corridor. It gives \cout.
+\end{enumerate}
+
+\subsection{The measurement comes before a larger model}
+
+A better model for this week would let the incoming air change with time. But without a measurement in the corridor, such a model could explain almost any curve. So the measurement comes first.
+
+\section{The advice in plain words}
+
+The model learned from the second week and had to predict the first. Only about one prediction in four was close to the measured value. In the second week, the \co{} in the empty office stayed high, even at night. The model cannot explain why.
+
+For the worst day, it suggests about 58~cubic metres of extra fresh air per hour. I do not recommend this number, because the calculation has less than half a person in the room. The real need could be similar, or more than four times as high.
+
+So I advise counting the people and measuring the fresh air for one week, before anybody changes the ventilation.
+
+\section{What matters most}
+
+\card{sensitivity}{The answer for 17~February depends on the number of people and on the incoming air. Together they change it by a factor of more than four.}
+
+\card{identifiability}{The model needs nights in which the empty room returns to the same level. The first week has them, and the later week does not. So the later week does not determine the rate of 17~February.}
+
+\card{design}{Count the people, measure the supply flow, and measure the level of the air that enters.}
+
+\card{counterfactual}{The calculation gives a number even when its parameters are not determined. Two warnings showed this: the failed checks and a source of less than half a person.}
+
+\section*{References}
+{\footnotesize\raggedright
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em]
+\item L.~M. Candanedo, V.~Feldheim, Accurate occupancy detection of an office room from light, temperature, humidity and \co{} measurements using statistical learning models, \textit{Energy and Buildings} 112 (2016) 28--39.
+Data: doi:10.24432/C5X01N, CC~BY~4.0.
+\item A.~Persily, L.~de~Jonge, Carbon dioxide generation rates for building occupants, \textit{Indoor Air} 27 (2017) 868--879.
+\end{enumerate}}
+\end{document}

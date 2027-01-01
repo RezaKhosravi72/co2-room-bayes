@@ -1,0 +1,76 @@
+% The common look of the reports: two columns, short sections, figures inside the column.
+\documentclass[10pt,a4paper,twocolumn]{scrartcl}
+\usepackage[top=1.0cm,bottom=1.3cm,left=1.0cm,right=1.0cm,footskip=0.6cm]{geometry}
+\setlength{\columnsep}{0.65cm}
+\usepackage[british]{babel}
+\usepackage{newtxtext,amsmath,newtxmath}
+\usepackage{fontspec}
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=.9]
+\usepackage{needspace,etoolbox}
+\usepackage{graphicx,booktabs,microtype,xcolor,titlesec,enumitem,caption,tabularx,array,ragged2e}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/pdf/}}
+\definecolor{structure}{HTML}{0B3156}\definecolor{model}{HTML}{1F5FA8}\definecolor{panel}{HTML}{EAF0F7}
+\definecolor{soft}{HTML}{5D6875}\definecolor{rule}{HTML}{C3D2E4}
+
+% headings
+\setkomafont{disposition}{\normalfont\bfseries}
+\titleformat{\section}[block]{\sffamily\large\bfseries\color{structure}\raggedright}{\thesection}{0.55em}{}[{\color{rule}\titlerule[0.9pt]}]
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{model}\raggedright}{\thesubsection}{0.5em}{}
+\pretocmd{\section}{\needspace{10\baselineskip}}{}{}
+\pretocmd{\subsection}{\needspace{4\baselineskip}}{}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2pt}
+
+% text
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlist{nosep,leftmargin=1.25em,topsep=2pt,itemsep=2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+% formulas: a numbered formula stands in a light box
+\setlength{\abovedisplayskip}{5pt plus 1pt}\setlength{\belowdisplayskip}{5pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\tcolorboxenvironment{equation}{enhanced,colback=panel,colframe=panel,boxrule=0pt,arc=2.5pt,left=3pt,right=5pt,top=0pt,bottom=4pt,
+  before skip=6pt,after skip=6pt,before upper={\setlength{\abovedisplayskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}}}
+
+% figures and tables
+\captionsetup{font={small,sf},labelfont={bf,color=structure},textfont={color=soft},skip=3pt,justification=RaggedRight,singlelinecheck=false}
+\captionsetup[table]{position=top,skip=4pt}
+\setlength{\textfloatsep}{10pt plus 3pt}\setlength{\floatsep}{9pt plus 3pt}\setlength{\intextsep}{8pt plus 3pt}
+\setlength{\dbltextfloatsep}{10pt plus 3pt}\setlength{\dblfloatsep}{9pt plus 3pt}
+\renewcommand{\topfraction}{.95}\renewcommand{\bottomfraction}{.9}\renewcommand{\textfraction}{.04}\renewcommand{\floatpagefraction}{.8}
+\renewcommand{\dbltopfraction}{.95}\renewcommand{\dblfloatpagefraction}{.8}
+\setcounter{topnumber}{4}\setcounter{bottomnumber}{3}\setcounter{totalnumber}{6}\setcounter{dbltopnumber}{3}
+\renewcommand{\arraystretch}{1.12}
+
+% the head of a report: title, subtitle, author line, "In brief", three results
+\newcommand{\reporttitle}[5]{\twocolumn[{%
+  \begin{minipage}{\textwidth}\setlength{\parskip}{0pt}
+  {\sffamily\bfseries\huge\color{structure}\raggedright #1\par}\vspace{3pt}
+  {\sffamily\large\color{model}\raggedright #2\par}\vspace{5pt}
+  {\small\color{soft} #3\par}\vspace{7pt}
+  \begin{tcolorbox}[enhanced,colback=panel,colframe=panel,boxrule=0pt,arc=3pt,left=8pt,right=8pt,top=6pt,bottom=6pt]\textbf{In brief.} #4\end{tcolorbox}\vspace{6pt}
+  \begin{tcbraster}[raster columns=3,raster equal height,raster column skip=8pt]#5\end{tcbraster}
+  \end{minipage}\vspace{16pt}}]}
+\newcommand{\result}[2]{\begin{tcolorbox}[enhanced,colback=white,colframe=rule,boxrule=0.7pt,arc=3pt,left=7pt,right=7pt,top=5pt,bottom=6pt]%
+  {\sffamily\bfseries\Large\color{model} #1\par}\vspace{2pt}{\small\raggedright #2\par}\end{tcolorbox}}
+
+\newcommand{\co}{CO\textsubscript{2}}
+\newcommand{\ph}{\ensuremath{\,\mathrm{h}^{-1}}}
+\newcommand{\cout}{\ensuremath{C_\mathrm{out}}}
+\newcommand{\flow}{\,m\textsuperscript{3}/h}
+\newcommand{\EN}{EN~16798\nobreakdash-1}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\term}[1]{\textit{#1}}
+
+% the four topics: a coloured label in the text, and a card at the end of each report
+\definecolor{sensitivity}{HTML}{1F5FA8}\definecolor{identifiability}{HTML}{6B4FA0}
+\definecolor{design}{HTML}{2E7D5B}\definecolor{counterfactual}{HTML}{B85C12}
+\newcommand{\topicname}[1]{\csname topic#1\endcsname}
+\newcommand{\topicsensitivity}{Sensitivity analysis}\newcommand{\topicidentifiability}{Identifiability analysis}
+\newcommand{\topicdesign}{Experimental design}\newcommand{\topiccounterfactual}{Counterfactual analysis}
+\newcommand{\topic}[1]{\tcbox[on line,colback=#1!12,colframe=#1!12,coltext=#1,boxrule=0pt,arc=2pt,left=3pt,right=3pt,top=1pt,bottom=1pt,boxsep=0.5pt]{\sffamily\bfseries\footnotesize\topicname{#1}}\ \,}
+\newcommand{\card}[2]{\begin{tcolorbox}[enhanced,breakable=false,colback=#1!7,colframe=#1!7,boxrule=0pt,borderline west={2.5pt}{0pt}{#1},arc=0pt,left=9pt,right=6pt,top=4pt,bottom=5pt,before skip=5pt,after skip=5pt]%
+  {\sffamily\bfseries\color{#1}\topicname{#1}\par}\vspace{1pt}#2\end{tcolorbox}}

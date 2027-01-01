@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1] / "figures" / "src"))
+sys.path.insert(0, str(HERE.parents[1] / "report_sources" / "figures" / "src"))
 from rooms import run  # noqa: E402
 from style import INK, MEASURED, MODEL, PEOPLE, SOFT, plt  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402

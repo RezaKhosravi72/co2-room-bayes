@@ -1,5 +1,15 @@
+# my study files stay on my computer: explanations, practice, slides, audio, the text versions of the reports
+*explanations/
+6_practice/
+co2_deck/
+START_HERE.md
+*.mp3
+*_report.md
+*_report_condensed.md
+
+# files that the scripts write
+**/data/simulated.csv
+**/results/simulated/
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
-data/simulated.csv
-results/simulated/
