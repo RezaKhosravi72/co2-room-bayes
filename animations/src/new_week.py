@@ -51,9 +51,9 @@ class Room:
 
     def __init__(self, y, name, incoming, colour):
         self.room = Room3D(sky, 40, y, "small")
-        sky.text(118, y + 278, name, fontsize=15, weight="bold", va="center", color=colour)
-        sky.text(104, y + 168, incoming, fontsize=12.5, ha="right", va="center", color=MODEL)
-        self.level_text = sky.text(512, y + 278, "", fontsize=16, weight="bold", ha="right", va="center")
+        sky.text(98, y + 290, name, fontsize=15, weight="bold", va="center", color=colour)
+        sky.text(92, y + 188, incoming, fontsize=12.5, ha="right", va="center", color=MODEL)
+        self.level_text = sky.text(542, y + 290, "", fontsize=16, weight="bold", ha="right", va="center")
 
     def show(self, level, somebody, time):
         self.room.show(level, 2.0 if somebody else 0.0, time)

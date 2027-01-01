@@ -35,11 +35,11 @@ Seven hours are missing between the first two files, and nobody knows what happe
 
 I treat the room as one well-mixed zone, which means that one level $C(t)$ holds everywhere in the room. One sensor cannot test this assumption. Three things change the amount of \co{} in the room (Fig.~\ref{fig:room}). The flow $Q$ brings in air of the level \cout, the same flow leaves with the level $C$ of the room, and people add \co{} at the rate $S(t)$.
 
-\begin{figure*}[t]
-\centering\includegraphics[width=.82\textwidth]{diagram_room.pdf}
+\begin{figure}[!htb]
+\centering\includegraphics[width=\columnwidth]{sketch_office.pdf}
 \caption{An office as one well-mixed zone (sketch). The same flow $Q$ enters and leaves. Dots: the \co{} in the air. Small orange arrows: what the people add, $S(t)$. The number of people is only an example.}
 \label{fig:room}
-\end{figure*}
+\end{figure}
 
 The amount in the room is $VC$, and it changes by what enters, minus what leaves, plus what people add:
 \[V\frac{dC}{dt}=Q\,\cout-Q\,C+S(t).\]
@@ -275,15 +275,15 @@ The identifiability analysis follows from this. A parameter without influence le
 \label{fig:identify}
 \end{figure}
 
-Experimental design asks which situation would determine the rate. The room must be empty, and it must still hold an excess of \co. Then the excess decays, and the speed of the decay shows the rate. Figure~\ref{fig:identify} compares an empty room without and with an excess. The evening of 9~February was such an experiment, because the people had left and the level was still high. The 90\,\% interval of the rate of this day is only 0.49 to 0.52 per hour.
-
-Figure~\ref{fig:four}, which follows from Eq.~(\ref{eq:model}), shows what each situation can determine. If \cout{} is known, a constant level with people gives only the ratio $g/\lambda$, because twice the source with twice the rate gives the same level. The level must change to separate the two.
-
 \begin{figure*}[t]
 \centering\includegraphics[width=\textwidth]{diagram_four_rooms.pdf}
 \caption{What the readings of four situations can determine (sketch). The last two need a known \cout, and the last one also a constant $\lambda$ and $g$.}
 \label{fig:four}
 \end{figure*}
+
+Experimental design asks which situation would determine the rate. The room must be empty, and it must still hold an excess of \co. Then the excess decays, and the speed of the decay shows the rate. Figure~\ref{fig:identify} compares an empty room without and with an excess. The evening of 9~February was such an experiment, because the people had left and the level was still high. The 90\,\% interval of the rate of this day is only 0.49 to 0.52 per hour.
+
+Figure~\ref{fig:four}, which follows from Eq.~(\ref{eq:model}), shows what each situation can determine. If \cout{} is known, a constant level with people gives only the ratio $g/\lambda$, because twice the source with twice the rate gives the same level. The level must change to separate the two.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=\textwidth]{office_week.pdf}
@@ -362,7 +362,7 @@ skill of the model & 0.20 & 0.44 & 0.09\\
 \end{table}
 
 \begin{figure*}[t]
-\centering\includegraphics[width=.84\textwidth]{diagram_three_steps.pdf}
+\centering\includegraphics[width=.8\textwidth]{diagram_three_steps.pdf}
 \caption{The three steps of the calculation for 9~February (sketch). First, the source is recovered from the readings with the rate $\lambda_9$ of this day. Then the rate increases, and the source stays the same. The answer is the smallest increase that is sufficient.}
 \label{fig:steps}
 \end{figure*}

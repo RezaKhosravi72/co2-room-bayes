@@ -4,7 +4,7 @@
 
 A second office, in December 2017 and January 2018. Here the number of people is known.
 
-<img src="../report_sources/figures/diagram_room_count.png" width="560" alt="An office with three numbered people">
+<img src="../report_sources/figures/sketch_count.png" width="520" alt="An office with three numbered people">
 
 *The office as one well-mixed zone (sketch), with three people counted.*
 

@@ -4,7 +4,7 @@
 
 One office in February 2015. A label says whether the room is occupied. It does not say how many people are there.
 
-<img src="../report_sources/figures/diagram_room.png" width="560" alt="An office with three people">
+<img src="../report_sources/figures/sketch_office.png" width="520" alt="An office with three people">
 
 *An office as one well-mixed zone (sketch). The number of people is only an example.*
 

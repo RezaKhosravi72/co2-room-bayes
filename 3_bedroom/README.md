@@ -4,7 +4,7 @@
 
 A bedroom in January and February 2023. People are there at night. A label says whether the room is occupied.
 
-<img src="../report_sources/figures/diagram_room_bedroom.png" width="560" alt="A bedroom at night with two people">
+<img src="../report_sources/figures/sketch_bedroom.png" width="520" alt="A bedroom at night with two people">
 
 *The bedroom as one well-mixed zone (sketch). The record does not say how many people sleep here.*
 

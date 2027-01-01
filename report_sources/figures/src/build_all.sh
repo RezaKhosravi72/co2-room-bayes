@@ -7,7 +7,7 @@ python draw_rooms.py
 python draw_swap.py
 python draw_overview.py
 # The pictures of the rooms are in ../rooms_3d. To draw them again (needs playwright and Chrome): python rooms_3d/render_rooms.py
-for name in room room_night room_bedroom room_count room_laboratory four_rooms step levels three_steps; do
-    tectonic -o ../pdf "diagram_$name.tex"
-    pdftoppm -r 220 -png -singlefile "../pdf/diagram_$name.pdf" "../diagram_$name"
+for name in sketch_office sketch_corridor sketch_bedroom sketch_count sketch_laboratory diagram_four_rooms diagram_step diagram_levels diagram_three_steps; do
+    tectonic -o ../pdf "$name.tex"
+    pdftoppm -r 300 -png -singlefile "../pdf/$name.pdf" "../$name"
 done

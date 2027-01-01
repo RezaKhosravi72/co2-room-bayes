@@ -4,7 +4,7 @@
 
 A small laboratory in October and November 2025. The number of people is known, and the supply air flow is measured.
 
-<img src="../report_sources/figures/diagram_room_laboratory.png" width="560" alt="A small laboratory with two people">
+<img src="../report_sources/figures/sketch_laboratory.png" width="520" alt="A small laboratory with two people">
 
 *The laboratory as one well-mixed zone (sketch).*
 

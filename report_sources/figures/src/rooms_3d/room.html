@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- The rooms of the articles in 3D. One file: the shapes, the light, the air flows and the CO2 dots. render.py opens it and saves the pictures. -->
+<!-- The rooms of the articles in 3D. One file: the shapes, the light, the air flows and the CO2 dots. render_rooms.py opens it and saves the pictures. -->
 <meta charset="utf-8"><body style="margin:0;background:#fff"><canvas id="c"></canvas>
 <script id="geometry" type="x-shader">
 // ---------- shapes: each function gives the distance from p to a surface ----------
@@ -113,11 +113,19 @@ void door(vec3 p,vec3 o,float open){                                 // in the b
   vec3 k=l-vec3(.075,1.02,.055); add(min(cap(k,vec3(0),vec3(.11,0,0),.010),cap(k,vec3(0,0,-.04),vec3(0),.010)),63.); }
 
 // ---------- the room: floor, three walls, and two openings for the air ----------
-const float TH=.17;
+#ifdef CEILING
+const float TH=CEILING, FL=.5*TH;                                    // thickness of the walls, and half of the floor
+#else
+const float TH=.17, FL=.11;
+#endif
 float holes(vec3 p){ return min(box(p-vec3(0.,VENT.x,VENT.y),vec3(.4,.20,.35)),box(p-vec3(R.x,VENT.x,VENT.y),vec3(.4,.20,.35))); }
+bool gTop=false;                                                     // the ceiling: seen by the eye, but the light passes
 void shell(vec3 p){
   vec3 c=vec3(R.x*.5,R.y*.5,R.z*.5);
-  add(box(p-vec3(c.x,-.11,c.z-TH*.5),vec3(c.x+TH,.11,c.z+TH*.5)),1.);
+  #ifdef CEILING
+  if(gTop) add(box(p-vec3(c.x,R.y+TH*.5,c.z-TH*.5),vec3(c.x+TH,TH*.5,c.z+TH*.5)),2.);
+  #endif
+  add(box(p-vec3(c.x,-FL,c.z-TH*.5),vec3(c.x+TH,FL,c.z+TH*.5)),1.);
   float w=box(p-vec3(c.x,c.y,-TH*.5),vec3(c.x+TH,c.y,TH*.5));
   #ifdef DOOR
   w=max(w,-box(p-vec3(DOOR.x+.45,1.045,-.1),vec3(.45,1.045,.3)));
@@ -273,7 +281,7 @@ uint seed;
 float rnd(){ seed=seed*747796405u+2891336453u; uint w=((seed>>((seed>>28u)+4u))^seed)*277803737u; return float((w>>22u)^w)/4294967296.; }
 vec3 normal(vec3 p){ vec2 e=vec2(1,-1)*.0006; return normalize(e.xyy*map(p+e.xyy).x+e.yyx*map(p+e.yyx).x+e.yxy*map(p+e.yxy).x+e.xxx*map(p+e.xxx).x); }
 vec2 slab(vec3 o,vec3 d,vec3 a,vec3 b){ vec3 t0=(a-o)/d, t1=(b-o)/d, l=min(t0,t1), h=max(t0,t1); return vec2(max(l.x,max(l.y,l.z)),min(h.x,min(h.y,h.z))); }
-const vec3 LO=vec3(-TH-.02,-.23,BACK), HI=vec3(R.x+TH+.02,R.y+.02,R.z+.02);
+const vec3 LO=vec3(-TH-.02,-.23,BACK), HI=vec3(R.x+TH+.02,R.y+TH+.02,R.z+.02);
 bool march(vec3 o,vec3 d,out float t,out float m){                   // the first surface along a ray
   vec2 b=slab(o,d,LO,HI); t=max(b.x,0.); m=0.; if(b.y<t) return false;
   for(int i=0;i<170;i++){ vec2 h=map(o+d*t); if(h.x<.0005+.00003*t){ m=h.y; return true; } t+=h.x*.94; if(t>b.y) return false; } m=gM; return true; }
@@ -286,7 +294,7 @@ vec3 base;                                                           // the colo
 vec3 radiance(vec3 o,vec3 d,float t,float m,vec4 q){
   vec3 sum=vec3(0), w=vec3(1);
   for(int b=0;b<5;b++){
-    vec3 p=o+d*t, n=normal(p); if(dot(n,d)>0.) n=-n; float gloss,rough; vec3 glow; vec3 c=paint(m,p,n,gloss,rough,glow); if(b==0) base=dot(glow,vec3(1))>.01?vec3(1):max(c,vec3(.02));
+    vec3 p=o+d*t, n=normal(p); gTop=false; if(dot(n,d)>0.) n=-n; float gloss,rough; vec3 glow; vec3 c=paint(m,p,n,gloss,rough,glow); if(b==0) base=dot(glow,vec3(1))>.01?vec3(1):max(c,vec3(.02));
     sum+=w*min(glow,b==0?vec3(1.15):vec3(9.)); o=p+n*.0022;
     float u=b==0?q.x:rnd(), v=b==0?q.y:rnd();
     float fr=gloss+(1.-gloss)*gloss*2.*pow(1.-abs(dot(n,d)),5.);
@@ -315,14 +323,14 @@ function texture(w,h,f=gl.RGBA32F){ const t=gl.createTexture(); gl.bindTexture(g
 function target(...ts){ const f=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,f); ts.forEach((t,i)=>gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0+i,gl.TEXTURE_2D,t,0)); gl.drawBuffers(ts.map((_,i)=>gl.COLOR_ATTACHMENT0+i)); return f; }
 const FULL="#version 300 es\nvoid main(){ vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.); gl_Position=vec4(p,0,1); }";
 const HEAD="#version 300 es\nprecision highp float; precision highp int;\n";
-const CAM="uniform vec3 uO,uX,uY,uZ; uniform vec2 uRes; uniform float uF;\nvec3 ray(vec2 px){ vec2 u=(px-.5*uRes)/uRes.x; return normalize(uZ*uF+uX*u.x+uY*u.y); }\n";
+const CAM="uniform vec3 uO,uX,uY,uZ; uniform vec2 uRes; uniform float uF; uniform vec2 uSh;\nvec3 ray(vec2 px){ vec2 u=(px-.5*uRes)/uRes.x+uSh; return normalize(uZ*uF+uX*u.x+uY*u.y); }\n";
 
 // options: room, people (bit mask), width, height, samples, camera {yaw,pitch,far,zoom,look}, air {…} drawn by drawAir
 let S=null;
 async function trace(opt){
   const r=ROOMS[opt.room], [W,H,D]=r.size, l={...r.light,...opt.light}; cv=document.getElementById("c"); cv.width=opt.width; cv.height=opt.height;
   gl=cv.getContext("webgl2",{preserveDrawingBuffer:true,antialias:false,alpha:false,powerPreference:"high-performance"}); gl.getExtension("EXT_color_buffer_float"); gl.getExtension("EXT_float_blend");
-  const def=[`#define SCENE ${r.scene}`,`#define PEOPLE ${opt.people??15}`,`#define ON(i) ((PEOPLE>>i&1)==1)`,`const vec3 R=${V(W,H,D)};`,`const vec2 VENT=vec2(${r.vent.map(x=>x.toFixed(3))});`,`#define BACK ${r.scene==2?"-1.65":r.scene==3?"-.32":"-TH-.02"}`,
+  const def=[`#define SCENE ${r.scene}`,`#define PEOPLE ${opt.people??15}`,`#define ON(i) ((PEOPLE>>i&1)==1)`,`const vec3 R=${V(W,H,D)};`,opt.camera.front?`#define CEILING ${opt.camera.wall.toFixed(4)}`:"",`const vec2 VENT=vec2(${r.vent.map(x=>x.toFixed(3))});`,`#define BACK ${r.scene==2?"-1.65":r.scene==3?"-.32":"-TH-.02"}`,
     `const vec4 BOARD=vec4(${(r.board||[0,0,1,1]).map(x=>x.toFixed(3))});`, r.door?`#define DOOR ${V(...r.door)}\n#define OPEN ${(r.open||0).toFixed(3)}`:"", r.window?`#define WINDOW ${V(...r.window.slice(0,3))}\n#define WSIZE vec2(${r.window.slice(3).map(x=>x.toFixed(3))})`:"",
     `#define WINDOW_C vec2(${(r.window||[0,0]).slice(0,2).map(x=>x.toFixed(3))})`, ...["SKY0","SKY1","SUNC","GROUND","LAMP","WALLB","WALLS"].map(k=>`#define ${k} ${l[k]}`)].join("\n")+"\n";
   const body=HEAD+def+$("geometry")+$("scenes").replace(/#define ON\(i\).*\n/,"\n")+$("light")+CAM;
@@ -331,15 +339,19 @@ layout(location=0) out vec4 A; layout(location=1) out vec4 B; layout(location=2)
 void main(){ uvec2 px=uvec2(gl_FragCoord.xy); seed=px.x*1973u+px.y*9277u+uint(uN)*26699u+1u; for(int i=0;i<3;i++) rnd();
   uint keep=seed; seed=px.x*7919u+px.y*104729u+17u; for(int i=0;i<3;i++) rnd(); vec4 o=vec4(rnd(),rnd(),rnd(),rnd()); seed=keep;
   float k=float(uN); vec4 q=fract(o+k*vec4(.8566748839,.7338918566,.6287067210,.5385972572)); vec2 j=fract(vec2(k*.7548776662,k*.5698402910)+.5); j=vec2(j.x<.5?sqrt(2.*j.x)-1.:1.-sqrt(2.-2.*j.x),j.y<.5?sqrt(2.*j.y)-1.:1.-sqrt(2.-2.*j.y))*.9;
-  vec3 d=ray(gl_FragCoord.xy+j); float t,m;
+  vec3 d=ray(gl_FragCoord.xy+j); float t,m; gTop=true;
   if(march(uO,d,t,m)){ A=vec4(radiance(uO,d,t,m,q),1); A.rgb/=base; C=vec4(base,1); B=vec4(0); return; }
-  A=vec4(0); C=vec4(0); float s=1.; float g=(-.222-uO.y)/d.y;
+  A=vec4(0); C=vec4(0); gTop=false; float s=1.;
+  #ifndef CEILING
+  float g=(-.222-uO.y)/d.y;
   if(d.y<0.){ vec3 p=uO+d*g+vec3(0,.002,0); vec3 L=vec3(.3333); float all=dot(mix(SKY0,SKY1,.6667),L)+dot(SUNC,L)*SUN.y; vec3 e=around(vec3(0,1,0),q.x,q.y); float off=0.; if(blocked(p,e)) off+=dot(sky(e),L)*.9; vec3 z=sunray(q.z,q.w); if(blocked(p,z)) off+=dot(SUNC,L)*SUN.y*.55; s=1.-off/all; }
+  #endif
   B=vec4(s,0,0,1); }`);
-  const db=program(FULL,body+`layout(location=0) out vec4 A; layout(location=1) out vec4 N; void main(){ vec3 d=ray(gl_FragCoord.xy); float t,m; bool h=march(uO,d,t,m); N=vec4(h?normal(uO+d*t):vec3(0),1); if(!h){ t=d.y<0.?(-.222-uO.y)/d.y:1e4; } vec2 b=slab(uO,d,vec3(0),R); float a=max(b.x,0.), z=min(b.y,t); A=vec4(t,max(z-a,0.),h?m:-1.,1); }`);
+  const db=program(FULL,body+`layout(location=0) out vec4 A; layout(location=1) out vec4 N; void main(){ gTop=true; vec3 d=ray(gl_FragCoord.xy); float t,m; bool h=march(uO,d,t,m); N=vec4(h?normal(uO+d*t):vec3(0),1); if(!h){ t=d.y<0.?(-.222-uO.y)/d.y:1e4; } vec2 b=slab(uO,d,vec3(0),R); float a=max(b.x,0.), z=min(b.y,t); A=vec4(t,max(z-a,0.),h?m:-1.,1); }`);
   const c=opt.camera, a=c.yaw*Math.PI/180, e=c.pitch*Math.PI/180, look=c.look||[W/2,H*.42,D/2], Z=[Math.sin(a)*Math.cos(e),-Math.sin(e),-Math.cos(a)*Math.cos(e)], X=unit(cross(Z,[0,1,0])), Y=cross(X,Z), O=sub(look,mul(Z,c.far));
-  S={opt,r,O,X,Y,Z,F:c.zoom,w:opt.width,h:opt.height};
-  const cam=p=>{ gl.useProgram(p); const u=n=>gl.getUniformLocation(p,n); gl.uniform3fv(u("uO"),O); gl.uniform3fv(u("uX"),X); gl.uniform3fv(u("uY"),Y); gl.uniform3fv(u("uZ"),Z); gl.uniform2f(u("uRes"),opt.width,opt.height); gl.uniform1f(u("uF"),c.zoom); return u; }; S.cam=cam;
+  S={opt,r,O,X,Y,Z,F:c.zoom,sh:[0,0],w:opt.width,h:opt.height};
+  if(c.front){ const [x0,x1,y0,y1]=c.front; Object.assign(S,{O:[c.eye[0],c.eye[1],D+c.far],X:[1,0,0],Y:[0,1,0],Z:[0,0,-1],F:c.far/(x1-x0),sh:[((x0+x1)/2-c.eye[0])/(x1-x0),((y0+y1)/2-c.eye[1])/(x1-x0)]}); [O,X,Y,Z].forEach((v,i)=>v.splice(0,3,...S['OXYZ'[i]])); }  // straight from the front: `front` is the part of the front plane that fills the picture, in metres
+  const cam=p=>{ gl.useProgram(p); const u=n=>gl.getUniformLocation(p,n); gl.uniform3fv(u("uO"),O); gl.uniform3fv(u("uX"),X); gl.uniform3fv(u("uY"),Y); gl.uniform3fv(u("uZ"),Z); gl.uniform2f(u("uRes"),opt.width,opt.height); gl.uniform1f(u("uF"),S.F); gl.uniform2f(u("uSh"),...S.sh); return u; }; S.cam=cam;
   const [A,B,C,G,N,I,J]=Array.from({length:7},()=>texture(opt.width,opt.height)), fA=target(A,B,C), fG=target(G,N); Object.assign(S,{A,B,C,G,N});
   gl.bindVertexArray(gl.createVertexArray()); gl.viewport(0,0,opt.width,opt.height); gl.disable(gl.BLEND); const step=opt.tile||360;
   const tiles=[]; for(let y=0;y<opt.height;y+=step) for(let x=0;x<opt.width;x+=step) tiles.push([x,y]);
@@ -369,9 +381,9 @@ void main(){ ivec2 q=ivec2(gl_FragCoord.xy); vec4 a=texelFetch(uC,q,0), b=texelF
   if(air.ribbons||air.dots) drawAir(air); return true; }
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 function spline(P,n){ const q=[]; for(let i=0;i<P.length-1;i++){ const a=P[Math.max(i-1,0)],b=P[i],c=P[i+1],d=P[Math.min(i+2,P.length-1)]; for(let k=0;k<n;k++){ const t=k/n; q.push(b.map((_,j)=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t))); } } q.push(P[P.length-1]); return q; }
-const project=p=>{ const d=sub(p,S.O), z=dot(d,S.Z); return [S.w/2+S.w*S.F*dot(d,S.X)/z, S.h/2-S.w*S.F*dot(d,S.Y)/z, z]; };
+const project=p=>{ const d=sub(p,S.O), z=dot(d,S.Z); return [S.w/2+S.w*(S.F*dot(d,S.X)/z-S.sh[0]), S.h/2-S.w*(S.F*dot(d,S.Y)/z-S.sh[1]), z]; };
 function drawAir(air){
-  const cam=HEAD+CAM+`vec4 clip(vec3 p){ vec3 d=p-uO; float z=dot(d,uZ); return vec4(2.*uF*dot(d,uX),2.*uF*dot(d,uY)*uRes.x/uRes.y,(z-10.)*.01*z,z); }\n`;
+  const cam=HEAD+CAM+`vec4 clip(vec3 p){ vec3 d=p-uO; float z=dot(d,uZ); return vec4(2.*(uF*dot(d,uX)-uSh.x*z),2.*(uF*dot(d,uY)-uSh.y*z)*uRes.x/uRes.y,(z-10.)*.01*z,z); }\n`;
   const hide=`uniform sampler2D uG; float seen(float t,float ghost){ float s=0.; ivec2 q=ivec2(gl_FragCoord.xy); for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++) s+=texelFetch(uG,q+ivec2(x,y),0).r>t-.02?1.:0.; return mix(ghost,1.,s/9.); }\n`;
   const pr=S.pr||(S.pr=program(cam+`layout(location=0) in vec3 aP; layout(location=1) in vec4 aQ; layout(location=2) in vec4 aC; out vec4 q,c; out float t; void main(){ gl_Position=clip(aP); q=aQ; c=aC; t=length(aP-uO); }`,
     HEAD+hide+`in vec4 q,c; in float t; out vec4 o; void main(){ float e=(1.-abs(q.y))*q.z; float a=c.a*clamp(e+.5,0.,1.)*seen(t,.10); vec3 k=c.rgb; float s=q.y; k=mix(k,vec3(1),.26*smoothstep(-.1,-.75,s)*(1.-smoothstep(-.75,-1.,s))); k*=1.-.20*smoothstep(.25,1.,s); o=vec4(k,a); }`));

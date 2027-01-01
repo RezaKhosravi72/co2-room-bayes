@@ -20,7 +20,7 @@ A model always gives an answer to task 3. Four analyses say whether this answer 
 
 ## The model
 
-<img src="report_sources/figures/diagram_room.png" width="720" alt="An office with three people: fresh air enters, mixes with the air of the room, and the same flow leaves">
+<img src="report_sources/figures/sketch_office.png" width="640" alt="An office with three people: fresh air enters, mixes with the air of the room, and the same flow leaves">
 
 *Fresh air enters, mixes with the air of the room, and the same flow leaves. Dots: CO₂. Small orange arrows: what the people add.*
 
@@ -45,11 +45,11 @@ Each folder holds one data set with its article, notebook, script, data and resu
 
 | Folder | Known about the people | Fitted | Predicted | Read |
 |---|---|---|---|---|
-| [1_office](1_office) | occupied or empty | 2 to 10 February 2015 | 11 to 18 February 2015 | [article](1_office/office_report.pdf), [notebook](1_office/co2_room.ipynb) |
-| [2_office_swapped](2_office_swapped) | occupied or empty | 11 to 18 February 2015 | 2 to 10 February 2015 | [article](2_office_swapped/swapped_weeks_report.pdf), [notebook](2_office_swapped/co2_swap.ipynb) |
-| [3_bedroom](3_bedroom) | occupied or empty | 6 days, January and February 2023 | the next 36 hours | [article](3_bedroom/bedroom_report.pdf), [notebook](3_bedroom/co2_bedroom.ipynb) |
-| [4_head_count](4_head_count) | the number of people | 5 days, December 2017 | 10 January 2018 | [article](4_head_count/head_count_report.pdf), [notebook](4_head_count/co2_count.ipynb) |
-| [5_laboratory](5_laboratory) | the number of people | 12 days, October and November 2025 | 3 later days | [article](5_laboratory/laboratory_report.pdf), [notebook](5_laboratory/co2_lab.ipynb) |
+| <a href="1_office"><img src="report_sources/figures/rooms_3d/office.jpg" width="170" alt="An office with three people"></a><br>[1_office](1_office) | occupied or empty | 2 to 10 February 2015 | 11 to 18 February 2015 | [article](1_office/office_report.pdf), [notebook](1_office/co2_room.ipynb) |
+| <a href="2_office_swapped"><img src="report_sources/figures/rooms_3d/corridor.jpg" width="170" alt="The empty office at night with an open door"></a><br>[2_office_swapped](2_office_swapped) | occupied or empty | 11 to 18 February 2015 | 2 to 10 February 2015 | [article](2_office_swapped/swapped_weeks_report.pdf), [notebook](2_office_swapped/co2_swap.ipynb) |
+| <a href="3_bedroom"><img src="report_sources/figures/rooms_3d/bedroom.jpg" width="170" alt="A bedroom with two people asleep"></a><br>[3_bedroom](3_bedroom) | occupied or empty | 6 days, January and February 2023 | the next 36 hours | [article](3_bedroom/bedroom_report.pdf), [notebook](3_bedroom/co2_bedroom.ipynb) |
+| <a href="4_head_count"><img src="report_sources/figures/rooms_3d/count.jpg" width="170" alt="An office with three people at desks"></a><br>[4_head_count](4_head_count) | the number of people | 5 days, December 2017 | 10 January 2018 | [article](4_head_count/head_count_report.pdf), [notebook](4_head_count/co2_count.ipynb) |
+| <a href="5_laboratory"><img src="report_sources/figures/rooms_3d/laboratory.jpg" width="170" alt="A laboratory with two people"></a><br>[5_laboratory](5_laboratory) | the number of people | 12 days, October and November 2025 | 3 later days | [article](5_laboratory/laboratory_report.pdf), [notebook](5_laboratory/co2_lab.ipynb) |
 
 ## The results
 

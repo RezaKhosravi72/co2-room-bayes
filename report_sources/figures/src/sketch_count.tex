@@ -1,0 +1,8 @@
+\input{room_labels.tex}
+\begin{document}
+\begin{room}{count}{9.17cm}
+  \airin{$C_\mathrm{out}$}
+  \airout{$C(t)$}
+  \foreach \p/\n/\side in {one/1/7pt,two/2/-8pt,three/3/8pt} \node[circle,fill=people,draw=white,line width=.6pt,inner sep=1.1pt,font=\fontsize{6.6}{7}\selectfont\bfseries] at ([xshift=\side,yshift=-3pt]\p) {\n};
+\end{room}
+\end{document}

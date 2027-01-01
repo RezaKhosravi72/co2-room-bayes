@@ -6,9 +6,9 @@ from PIL import Image
 
 PICTURES = Path(__file__).resolve().parent / "rooms_3d"
 SIZE = np.array([5.85, 3.53, 3.50])                              # metres: wide, high, deep
-WIDE, HIGH = 560, 270                                            # pixels of one room in the film
 PER_PPM, DOT = 0.134, np.array([181, 72, 90]) / 255              # dots for one ppm, and their colour
 VIEW = dict(np.load(PICTURES / "view.npz"))                      # the camera, and how far away each pixel is
+HIGH, WIDE = VIEW["inside"].shape                                # pixels of one room in the film
 
 
 def spread(n, seed=1):
@@ -45,7 +45,7 @@ class Room3D:
         # the dots drift slowly, and the furniture hides those behind it
         p = HOME + 0.22 * np.sin(0.9 * time * (0.7 + PHASE[1] / 10) + PHASE[0])
         p = np.clip(p[:round(level * PER_PPM)], 0.06, SIZE - 0.06) - VIEW["O"]
-        u = VIEW["F"] * np.stack([p @ VIEW["X"], p @ VIEW["Y"]], 1) / (p @ VIEW["Z"])[:, None]
+        u = VIEW["F"] * np.stack([p @ VIEW["X"], p @ VIEW["Y"]], 1) / (p @ VIEW["Z"])[:, None] - VIEW["shift"]
         px = u * WIDE + np.array([WIDE, HIGH]) / 2
         column, row = np.clip(px[:, 0].astype(int), 0, WIDE - 1), np.clip(HIGH - 1 - px[:, 1].astype(int), 0, HIGH - 1)
         seen = np.linalg.norm(p, axis=1) < VIEW["distance"][round(number), row, column] + 0.02

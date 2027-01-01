@@ -4,7 +4,7 @@
 
 The same office and the same code. Now the later week is fitted, and the first week is predicted. Does the result depend on the week?
 
-<img src="../report_sources/figures/diagram_room_night.png" width="560" alt="The empty office at night with an open door">
+<img src="../report_sources/figures/sketch_corridor.png" width="520" alt="The empty office at night with an open door">
 
 *A possible reason for the high nights of the later week (sketch). Nobody measured the air in the corridor.*
 
