@@ -20,12 +20,11 @@ A small laboratory in October and November 2025. The number of people is known, 
 | **2. Predict** (3 later days) | 88 % of the readings are within 25 %. A flat line reaches 19 %. |
 | **3. Ventilate** (16 October) | The code gives 100 m³/h. I would not use it, because the model has one value per day and the measured air flow changes many times a day. |
 
-## What matters most here
+## What this room shows
 
-- **Sensitivity analysis.** The level inside a day depends on the air flow. The peaks and valleys show this, and the total score does not.
-- **Identifiability analysis.** A good prediction does not prove that the fresh air is right. Here the measured air flow shows the error.
-- **Experimental design.** Record the supply air flow. With it, the mean error of a simple model on the predicted days falls from 103 to 60 ppm.
-- **Counterfactual analysis.** Advice on more fresh air needs the true value for each hour.
+A good prediction does not prove that the fresh air is right. Here the measured air flow shows the error. The flow changes many times a day, and the peaks and valleys of the level follow it, but the total score does not show this. Advice on more fresh air needs the true value for each hour.
+
+It helps to record the supply air flow. With it, the mean error of a simple model on the predicted days falls from 103 to 60 ppm.
 
 ## Files
 

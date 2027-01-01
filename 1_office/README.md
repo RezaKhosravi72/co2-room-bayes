@@ -20,12 +20,9 @@ One office in February 2015. A label says whether the room is occupied. It does 
 | **2. Predict** (11 to 18 February) | 52 % of the readings are within 25 %. A flat line reaches 42 %. In this week, the level of the empty room rises, and the model cannot follow. |
 | **3. Ventilate** (9 February) | 1.32 more air changes per hour, or 96 m³/h. This is the answer that I would use, with the assumptions in the article. |
 
-## What matters most here
+## What this room shows
 
-- **Sensitivity analysis.** The answer to task 3 depends most on the fresh air during the day.
-- **Identifiability analysis.** The evening of 9 February determines the fresh air of that day. The empty weekend does not.
-- **Experimental design.** The informative situation is an empty room that still holds CO₂ from the people. A count of the people would help next.
-- **Counterfactual analysis.** 9 February is computed again with the same people and more fresh air.
+The answer to task 3 depends most on the fresh air during the day. The evening of 9 February shows how much fresh air the room had, because the people have left and their CO₂ is still in the room. The empty weekend does not show it, because the level is already that of the incoming air. The answer assumes that the room exchanged as much air during the day as in the evening. A count of the people would help next.
 
 ## Files
 

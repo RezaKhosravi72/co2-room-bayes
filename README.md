@@ -16,7 +16,7 @@ For each room, two things are recorded: the CO₂ level, and when people were th
 | **2. Predict** | Does the model predict days that it has not seen? | Compare it with the readings of the other days, and with a flat line. A prediction is good if it is within 25 % of the reading. |
 | **3. Ventilate** | How much more fresh air would have kept the worst day below 1000 ppm, with 90 % probability? | Keep the people of that day, change only the fresh air, and compute the day again. |
 
-A model always gives an answer to task 3. Four analyses say whether this answer can be used: [**sensitivity analysis, identifiability analysis, experimental design and counterfactual analysis**](#what-matters-most-four-analyses).
+A model always gives an answer to task 3. [Whether this answer can be used](#when-the-answer-can-be-used) depends on what the readings of the room can show.
 
 ## The model
 
@@ -67,20 +67,21 @@ Each folder holds one data set with its article, notebook, script, data and resu
 
 The air changes are those of a typical day. The 52 % are from the first run, which the article describes. The saved draws in this repository give 53 %.
 
-**A good prediction does not make the answer to task 3 reliable.** The bedroom and the laboratory are predicted well, but their answers cannot be used. The four analyses in the next section say why.
+**A good prediction does not make the answer to task 3 reliable.** The bedroom and the laboratory are predicted well, but their answers cannot be used. The next section says why.
 
-## What matters most: four analyses
+## When the answer can be used
 
-| Analysis | Question | What these rooms show | Read more |
-|---|---|---|---|
-| **Sensitivity analysis** | Which parameters influence a particular prediction? | In the office, the answer to task 3 depends most on the fresh air during the day. | [Office](1_office/office_report.pdf), Sections 5 and 8 |
-| **Identifiability analysis** | Can the measurements determine those parameters? | A constant level in an occupied room gives only the ratio $g/\lambda$. This is the problem of the bedroom. | [Office](1_office/office_report.pdf), Section 5; [bedroom](3_bedroom/bedroom_report.pdf), Section 5 |
-| **Experimental design** | Under which conditions should we collect measurements to determine them? | In an empty room that still holds CO₂ from the people. The level then falls, and the speed of the fall gives $\lambda$. | [Office](1_office/office_report.pdf), Sections 5 and 9 |
-| **Counterfactual analysis** | Can we reliably predict what happens when we change the system? | Only if the measurements have determined the parameters that the change makes important. | [Office](1_office/office_report.pdf), Section 7 |
+Task 3 asks about a day that nobody measured: the same people, but more fresh air. Its answer depends most on the fresh air $\lambda$ that the room really had on that day, so the readings must show this value.
+
+Not all readings do. In an occupied room with a constant level, twice the source with twice the fresh air gives the same level, so the readings show only the ratio $g/\lambda$. This is the problem of the [bedroom](3_bedroom). In the [laboratory](5_laboratory), the fresh air changes many times a day, and one value per day cannot describe it.
+
+An empty room that still holds CO₂ from the people is different. Its level falls, and the speed of the fall gives $\lambda$. The [office](1_office) has such an evening on its worst day. A new record should therefore include the hours after the people have left, and a count of the people.
 
 <img src="report_sources/figures/office_identify.png" width="480" alt="An empty room with four different rates of fresh air">
 
 *An empty room with four different values of $\lambda$. Left: the level starts at that of the incoming air, and all four give the same line. Right: the level starts 1000 ppm higher, and each value gives its own curve.*
+
+The details are in the [article on the office](1_office/office_report.pdf), Sections 5 and 7 to 9.
 
 ## Task 3 in one picture
 

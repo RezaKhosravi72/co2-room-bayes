@@ -20,12 +20,9 @@ A bedroom in January and February 2023. People are there at night. A label says 
 | **2. Predict** (the next 36 hours) | 84 % of the readings are within 25 %. A flat line reaches 59 %. This is only one night. |
 | **3. Ventilate** (the night of 30 January) | The code gives 156 m³/h. I would not use it, because its source is almost four adults. With two adults, the answer is 58 m³/h. |
 
-## What matters most here
+## What this room shows
 
-- **Sensitivity analysis.** The answer to task 3 is proportional to the fresh air during the night.
-- **Identifiability analysis.** The level is almost constant at the end of a night. This gives only the ratio of the source and the fresh air, not each of them.
-- **Experimental design.** Count the people, or record whether the door is open.
-- **Counterfactual analysis.** The prediction is good, but the advice cannot be used. The prediction needs only the level. The advice needs the source and the fresh air separately.
+At the end of a night the level is almost constant. This gives only the ratio of the source and the fresh air, not each of them. The prediction needs only the level, so it is good. The answer to task 3 needs both values separately, and it is proportional to the fresh air during the night, so it cannot be used. A count of the people would help, or a record of whether the door is open.
 
 ## Files
 

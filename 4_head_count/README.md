@@ -20,12 +20,11 @@ A second office, in December 2017 and January 2018. Here the number of people is
 | **2. Predict** (10 January) | 96 % of the readings are within 25 %. A flat line reaches 79 %, because the room is mostly empty. |
 | **3. Ventilate** (22 December) | The code gives 34 m³/h. Under other plausible assumptions, the answer goes from 28 to 70 m³/h. |
 
-## What matters most here
+## What this room shows
 
-- **Sensitivity analysis.** On an empty day, the fresh air does not influence the level at all.
-- **Identifiability analysis.** So empty days do not determine the fresh air. Three of the five fitted days are empty. With a value for each day, only 17 % of the predictions are good.
-- **Experimental design.** Record more days with people, and the empty evenings after them.
-- **Counterfactual analysis.** The calculation finds a source that rises with the number of people. This supports the method. The answer is still less precise than the code says.
+On an empty day, the fresh air does not influence the level at all, so the readings of such a day say nothing about it. Three of the five fitted days are empty. With a value for each day, only 17 % of the predictions are good, and for this reason all days share one value.
+
+For 22 December, the calculation finds a source that rises with the number of people, which supports the method. The answer is still less precise than the code says. More days with people would help, together with the empty evenings after them.
 
 ## Files
 

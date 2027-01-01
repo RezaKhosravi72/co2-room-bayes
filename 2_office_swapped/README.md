@@ -20,12 +20,9 @@ The same office and the same code. Now the later week is fitted, and the first w
 | **2. Predict** (2 to 10 February) | 24 % of the readings are within 25 %. A flat line reaches 19 %. |
 | **3. Ventilate** (17 February) | The code gives 58 m³/h. I would not use it, because its source is less than half a person. |
 
-## What matters most here
+## What this room shows
 
-- **Sensitivity analysis.** The answer depends on the number of people and on the incoming air. Together they change it by a factor of more than four.
-- **Identifiability analysis.** The model needs evenings in which the level falls back. The first week has them. The later week does not.
-- **Experimental design.** Count the people, measure the supply air flow, and measure the CO₂ level of the incoming air.
-- **Counterfactual analysis.** The code gives a number even when the parameters are not determined. So the checks come first.
+The model needs evenings in which the level falls back. The first week has them, and the later week does not. The code still gives a number for 17 February, but this number depends on how many people were there and on the CO₂ level of the incoming air. Together they change it by a factor of more than four. It would help to count the people, and to measure the supply air flow and the CO₂ level of the incoming air.
 
 ## Files
 
