@@ -27,7 +27,7 @@ A small laboratory in October and November 2025. The number of people is known, 
 
 | File | What it is |
 |---|---|
-| [laboratory_report.pdf](laboratory_report.pdf) | the report, 2 pages |
+| [laboratory_report.pdf](laboratory_report.pdf) | the article, 2 pages |
 | [co2_lab.ipynb](co2_lab.ipynb) | first the data, then the analysis with its outputs. Part 13 uses the measured air flow |
 | [co2_lab.py](co2_lab.py) | the script: only the settings differ from [co2_room.py](../1_office/co2_room.py) |
 | [plots.py](plots.py) | the figures of the notebook and the script |

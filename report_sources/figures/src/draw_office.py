@@ -392,7 +392,7 @@ def assumptions():
     level, dt, lam, c = r.measured, r.dt, r.lam_now, post["c_out"]
     wide = np.median(lam) + 5 * (lam - np.median(lam))
     error = np.where(level <= 1250, 30, 30 + 0.05 * level)      # ppm: the accuracy that the data paper states
-    rows = [("the answer of this report", 1.32),
+    rows = [("the answer, with nothing changed", 1.32),
             ("readings above 2000 ppm set to 2000 ppm", answer(need_of_each_draw(r, np.minimum(level, 2000), dt, lam, c))),
             ("interval of the rate five times as wide", answer(need_of_each_draw(r, level, dt, wide, c))),
             ("sensor too high by its stated error", answer(need_of_each_draw(r, level - error, dt, lam, c - 30))),

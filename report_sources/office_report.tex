@@ -1,30 +1,16 @@
 \input{report_style.tex}
-\hypersetup{pdftitle={A CO2 model of one office: fit, test, and a ventilation decision},pdfauthor={Reza Khosravi}}
+\hypersetup{pdftitle={A CO2 model of one office: fit, prediction and a ventilation decision},pdfauthor={Reza Khosravi}}
 \begin{document}
 
-\reporttitle{A \co{} model of one office}{Fit, test, and a ventilation decision}
-{Reza Khosravi \textbullet{} December 2026 \textbullet{} the full report \textbullet{} code: \code{co2\_room.py}}
-{I describe the \co{} level of one office with one simple equation. I fit this model to nine days and test it on the next week. Then I use it for a practical question: how much more fresh air keeps the worst day below 1000~ppm?}
-{\result{1190 ppm}{is the level that the occupied room approaches on a typical day. So a full working day is likely to cross 1000~ppm.}
-\result{52\,\% against 42\,\%}{of the new week is predicted within 25\,\%, by the model and by a flat line. The model is only a little better.}
-\result{96\flow{} more air}{keeps 9~February, the worst day, below 1000~ppm with 90\,\% probability. This holds under the assumptions of Section~\ref{sec:sensitivity}.}}
+\articletitle{A \co{} model of one office:\\fit, prediction and a ventilation decision}
+{Data set 1 of 5 \textbullet{} January 2027}
+{One simple model is fitted to the \co{} records of five public data sets. This article is about the first, an office, and derives the model in full. I fit nine days of February 2015 and predict the next week. On a typical day the occupied room approaches about 1190~ppm, so a full working day is likely to cross the target of 1000~ppm. In the unseen week, 52\,\% of the predictions are within 25\,\% of the reading, against 42\,\% for a flat line at the level of the incoming air. The model is only a little better. To keep 9~February, the worst day, below 1000~ppm with 90\,\% probability, the room needs 96\flow{} more fresh air. This answer holds under three assumptions, and it depends most on the air exchange during the day, which is known only from the evenings.}
 
-\section{The question}
+\section{Introduction}
 
-\subsection{Three questions about one office}
+People breathe out \co, and fresh air removes it. The \co{} level therefore shows how well a room is ventilated, and a common target is a level below 1000~ppm (parts per million). In this article I call 1000~ppm the limit, although it is a target for good ventilation and not a health limit. In this project I fit one simple model to five public data sets and use it for the same three tasks each time. The first is to estimate how much fresh air enters the room and how much \co{} the people add. The second is to predict days that were not used in the fit. The third is to find how much more fresh air would have kept the worst day below 1000~ppm.
 
-People breathe out \co. Fresh air removes it. So the \co{} level shows how well a room is ventilated. A common target is a level below 1000~ppm (parts per million). It is a target for good ventilation, not a health limit.
-
-This report answers three questions.
-\begin{enumerate}
-\item Which simple physical model explains the \co{} level?
-\item Does this model predict a week that it has not seen?
-\item How much more fresh air keeps the worst day below 1000~ppm?
-\end{enumerate}
-
-\subsection{Four questions about a model}
-
-\input{four_topics.tex}
+The room of this article is an office. A label says when it was occupied, but not by how many people. I also derive the model in full here, because the other articles refer to this derivation.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=\textwidth]{office_data.pdf}
@@ -32,40 +18,22 @@ This report answers three questions.
 \label{fig:data}
 \end{figure*}
 
-\section{The data}
+A model is useful for a decision only if we know what it can say and what it cannot say. Four analyses help with this. A sensitivity analysis asks which parameters influence a particular prediction, and an identifiability analysis asks whether the measurements can determine those parameters. Experimental design asks under which conditions we should collect measurements to determine them. A counterfactual analysis asks whether we can reliably predict what happens when we change the system.
 
-\subsection{What was measured}
+\section{Data}
 
-The data are public [1]. They come from one office in February 2015. A sensor on a desk recorded the \co{} level once per minute. A label says whether the room was occupied. It does not say how many people were there. The room has a volume of $V=72.3$~m\textsuperscript{3}.
+The data are public [1]. They were recorded in February 2015, in one office with a volume of $V=72.3$~m\textsuperscript{3}. A sensor on a desk recorded the \co{} level once per minute, and a label says whether the room was occupied. The record has three files, which Fig.~\ref{fig:data} shows together. The first two cover 2 to 10~February with 10\,808 readings, and they are fitted. The third covers 11 to 18~February with 9752 readings, and it is only predicted.
 
-\subsection{What is fitted, and what is predicted}
+A few readings lie far away from their neighbours. I call a reading a spike if it is more than 100~ppm from the median of the 15 readings around it. People cannot cause such a jump, because even in the strongest half hour of the fitted days they add only about 17~ppm per minute. Spikes do not enter the fit. The fitted days have 6 of them, and the predicted week has 49.
 
-The record has three files. The first two are fitted. They cover 2 to 10~February, with 10\,808 readings. The third file covers 11 to 18~February, with 9752 readings. It is only predicted. Figure~\ref{fig:data} shows both parts.
+Seven hours are missing between the first two files, and nobody knows what happened in this time. The second file therefore starts a new model curve from its own first reading. A day runs from 06:00 to 06:00 of the next morning, so that an evening belongs to its working day. This is important, because the evening shows how fast the room loses its \co.
 
-\subsection{Spikes}
+\needspace{10\baselineskip}
+\section{Model}
 
-A few readings lie far away from their neighbours. I call a reading a spike if it is more than 100~ppm from the median of the 15 readings around it. People cannot cause such a jump. Even in the strongest half hour of the fitted days, they add only about 17~ppm per minute. Spikes do not enter the fit. The fitted days have 6 of them, and the predicted week has 49.
+\subsection{Mass balance}
 
-\subsection{The missing hours}
-
-Seven hours are missing between the first two files. Nobody knows what happened in this time. So the second file starts a new model curve from its own first reading.
-
-\subsection{Where a day starts}
-
-A day runs from 06:00 to 06:00 of the next morning. In this way, an evening belongs to its working day. This is important, because the evening shows how fast the room loses its \co.
-
-\section{The model}
-
-\subsection{The balance of the room}
-
-I treat the room as one well-mixed zone. This means that one level $C(t)$ holds everywhere in the room. One sensor cannot test this assumption.
-
-Three things change the amount of \co{} in the room (Fig.~\ref{fig:room}).
-\begin{itemize}
-\item Air comes in. The flow $Q$ brings air of the level \cout.
-\item Air leaves. The same flow $Q$ leaves with the level $C$ of the room.
-\item People add \co{} at the rate $S(t)$.
-\end{itemize}
+I treat the room as one well-mixed zone, which means that one level $C(t)$ holds everywhere in the room. One sensor cannot test this assumption. Three things change the amount of \co{} in the room (Fig.~\ref{fig:room}). The flow $Q$ brings in air of the level \cout, the same flow leaves with the level $C$ of the room, and people add \co{} at the rate $S(t)$.
 
 \begin{figure}[!htb]
 \centering\includegraphics[width=.8\columnwidth]{diagram_room.pdf}
@@ -73,39 +41,27 @@ Three things change the amount of \co{} in the room (Fig.~\ref{fig:room}).
 \label{fig:room}
 \end{figure}
 
-The amount in the room is $VC$. It changes by what enters, minus what leaves, plus what people add:
+The amount in the room is $VC$, and it changes by what enters, minus what leaves, plus what people add:
 \[V\frac{dC}{dt}=Q\,\cout-Q\,C+S(t).\]
 Division by $V$, with $S(t)/V=g\,o(t)$, gives the model:
 \begin{equation}
 \frac{dC}{dt}=\lambda\,(\cout-C)+g\,o(t).
 \label{eq:model}
 \end{equation}
-It has four quantities.
-\begin{itemize}
-\item $\lambda=Q/V$ is the \term{air-change rate}. It says how many room volumes of fresh air enter per hour.
-\item \cout{} is the level of the incoming air.
-\item $g$ is the \term{source}. It says how fast people alone would raise the level, in ppm per hour.
-\item $o(t)$ is the label. It is 1 while the room is occupied, and 0 otherwise.
-\end{itemize}
+Here $\lambda=Q/V$ is the \term{air-change rate}, or simply the rate. It says how many room volumes of fresh air enter per hour. The level of the incoming air is \cout. The \term{source} $g$ says how fast people alone would raise the level, in ppm per hour, and $o(t)$ is the label, which is 1 while the room is occupied and 0 otherwise.
 
-\subsection{The level that the room approaches}
-
-Suppose that people stay in the room for a long time. The level rises until the fresh air removes as much \co{} as the people add. Then the level no longer changes. With $dC/dt=0$ and $o=1$, Eq.~(\ref{eq:model}) gives
+If people stay in the room for a long time, the level rises until the fresh air removes as much \co{} as the people add, and then it no longer changes. With $dC/dt=0$ and $o=1$, Eq.~(\ref{eq:model}) gives
 \begin{equation}
 C=\cout+\frac{g}{\lambda}.
 \label{eq:rest}
 \end{equation}
-More people raise this level. More fresh air lowers it.
+More people raise this level, and more fresh air lowers it.
 
-\subsection{From one reading to the next}
-
-The label is constant between two readings. So the room moves towards one fixed target during this time. The target is $T_k=\cout+g\,o_k/\lambda$.
-
-Let $u=C-T_k$ be the distance to the target. Equation~(\ref{eq:model}) gives a simple equation for it:
-\[\frac{du}{dt}=\lambda\,(\cout-C)+g\,o_k=-\lambda\,u.\]
-Its solution is an exponential decay:
+The label is constant between two readings, $k$ and $k+1$, so during this time the room moves towards one fixed target, $T_k=\cout+g\,o_k/\lambda$. Let $u=C-T_k$ be the distance to the target. Equation~(\ref{eq:model}) gives a simple equation for it,
+\[\frac{du}{dt}=\lambda\,(\cout-C)+g\,o_k=-\lambda\,u,\]
+and its solution over a time $\Delta t$ is an exponential decay:
 \[u(t+\Delta t)=u(t)\,e^{-\lambda\Delta t}.\]
-Now insert $u=C-T_k$ again. This gives the step from one reading to the next:
+With $u=C-T_k$ inserted again, and with $\Delta t$ as the time between the two readings, this gives the step from one reading to the next:
 \begin{equation}
 C_{k+1}=T_k+(C_k-T_k)\,e^{-\lambda\Delta t}.
 \label{eq:step}
@@ -118,15 +74,9 @@ Each step closes a fixed share of the distance (Fig.~\ref{fig:step}). The step i
 \label{fig:step}
 \end{figure}
 
-\subsection{How fast the level rises}
-
-Take a typical day of this office. The fit of Section~\ref{sec:fit} gives $\lambda=0.63$ per hour and a target $T$ of about 1190~ppm.
-
-After the time $1/\lambda$, the level has closed $1-e^{-1}=63\,\%$ of its distance to the target. Here this takes 1.6~hours.
-
-The time until 1000~ppm follows from Eq.~(\ref{eq:step}), with a start at \cout:
+A typical day of this office shows how fast the level rises. The fit of Section~\ref{sec:fit} gives $\lambda=0.63$ per hour and a target $T$ of about 1190~ppm. After the time $1/\lambda$, which is 1.6~hours here, the level has closed $1-e^{-1}=63\,\%$ of its distance to the target. The time until 1000~ppm follows from Eq.~(\ref{eq:step}), with a start at \cout:
 \[t=\frac1\lambda\,\ln\frac{T-\cout}{T-1000}.\]
-The result is 2.2~hours (Fig.~\ref{fig:typical}). A working day is much longer.
+The result is 2.2~hours (Fig.~\ref{fig:typical}), and a working day is much longer.
 
 \begin{figure}[!htb]
 \centering\includegraphics[width=\columnwidth]{office_typical_day.pdf}
@@ -140,25 +90,16 @@ The result is 2.2~hours (Fig.~\ref{fig:typical}). A working day is much longer.
 \label{fig:fit}
 \end{figure*}
 
-\subsection{Why each day needs its own rate and source}
+\subsection{Differences between the days}
 
-I first tried one rate and one source for all days. This model fails (Fig.~\ref{fig:fit}, orange). While people are present, it is on average 208~ppm too high on 6~February. On 9~February it is 456~ppm too low. No single pair of values can repair both days.
+I first tried one rate and one source for all days. This model fails (Fig.~\ref{fig:fit}, orange). While people are present, it is on average 208~ppm too high on 6~February and 456~ppm too low on 9~February, and no single pair of values can repair both days. There are two physical reasons. The label does not give the number of people, and the ventilation of an office changes from day to day. So each day $d$ gets its own rate $\lambda_d$ and its own source $g_d$.
 
-There are two physical reasons. The label does not give the number of people. And the ventilation of an office changes from day to day. So each day $d$ gets its own rate $\lambda_d$ and its own source $g_d$.
-
-\subsection{How the days are connected}
-
-The days differ, but they belong to the same room. So I do not fit each day alone. The values of each day are drawn around a typical day (Fig.~\ref{fig:levels}):
+The days differ, but they belong to the same room, so I do not fit each day alone. The values of each day are drawn around a typical day (Fig.~\ref{fig:levels}):
 \begin{equation}
 \lambda_d=\lambda\,e^{\,s_\lambda z_d},\quad g_d=g\,e^{\,s_g z'_d},\quad z_d,z'_d\sim\mathcal N(0,1).
 \label{eq:days}
 \end{equation}
-\begin{itemize}
-\item $\lambda$ and $g$ belong to the typical day.
-\item $s_\lambda$ and $s_g$ say how much the days differ.
-\item $z_d$ and $z'_d$ are the random numbers of one day.
-\end{itemize}
-The exponential keeps the rate and the source positive. A day with much information keeps its own value. A day with little information stays close to the typical day. An empty Sunday is such a day.
+Here $\lambda$ and $g$ belong to the typical day, $s_\lambda$ and $s_g$ say how much the days differ, and $z_d$ and $z'_d$ are the random numbers of one day. The exponential keeps the rate and the source positive. A day with much information keeps its own value, while a day with little information, such as an empty Sunday, stays close to the typical day.
 
 \begin{figure}[!htb]
 \centering\includegraphics[width=.74\columnwidth]{diagram_levels.pdf}
@@ -166,19 +107,14 @@ The exponential keeps the rate and the source positive. A day with much informat
 \label{fig:levels}
 \end{figure}
 
-\subsection{How far a reading may lie from the curve}
+\subsection{Errors and likelihood}
 
-A reading does not lie exactly on the curve. The error has two parts.
-\begin{itemize}
-\item The first part, $\sigma$, is constant. It is also there in the empty room, where the readings scatter by about 10~ppm.
-\item The second part grows with the \term{excess} $x_t=C_t-\cout$. The excess is the part of the level that people have added. The real source changes during a day, but the source of the model is constant.
-\end{itemize}
-The two parts are independent, so their variances add. For the reading $y_t$ at the time $t$, this gives
+A reading does not lie exactly on the curve, and its error has two parts. The first part, $\sigma$, is constant and also there in the empty room, where the readings scatter by about 10~ppm. The second part grows with the \term{excess} $x_t=C_t-\cout$, the part of the level that people have added. It allows for the fact that the real source changes during a day, while the source of the model is constant. The two parts are independent, so their variances add. For the reading $y_t$ at the time $t$, this gives
 \begin{equation}
-y_t\sim\mathcal N\bigl(C_t,\,s_t^2\bigr),\qquad s_t^2=\sigma^2+(\rho\,x_t)^2.
+y_t\sim\mathcal N\bigl(C_t,\,s_t^2\bigr),\qquad s_t^2=\sigma^2+(\rho\,x_t)^2,
 \label{eq:error}
 \end{equation}
-Figure~\ref{fig:size} confirms that the errors grow with the excess.
+where $\rho$ is the size of the growing error as a share of the excess. Figure~\ref{fig:size} confirms that the errors grow with the excess.
 
 \begin{figure}[!htb]
 \centering\includegraphics[width=\columnwidth]{office_error_size.pdf}
@@ -186,17 +122,13 @@ Figure~\ref{fig:size} confirms that the errors grow with the excess.
 \label{fig:size}
 \end{figure}
 
-\subsection{How the model is compared with the readings}
-
 The \term{likelihood} says how probable the readings $y$ are for one set of parameters $\theta$. Its logarithm is
 \[\ln p(y\mid\theta)=-\sum_t\left[\ln s_t+\frac{(y_t-C_t)^2}{2s_t^2}\right]+\text{const}.\]
 A larger error $s_t$ makes the second term smaller, but it makes the first term larger. So the fit cannot hide a bad curve behind a very large error.
 
-\section{The priors}
+\subsection{Priors}
 
-\subsection{What a prior does}
-
-A prior says which values of a parameter are plausible before the data are seen. Table~\ref{tab:prior} lists the priors of this model.
+A \term{prior} says which values of a parameter are plausible before the data are seen. Table~\ref{tab:prior} lists the priors of this model.
 
 \begin{table}[!htb]
 \caption{The priors. The second column is the name in the code. A log-normal prior is given by its median and its standard deviation on the log scale (log-sd).}
@@ -217,46 +149,27 @@ growing error $\rho$ & \code{rel\_error} & half-normal, scale 0.2\\
 \end{tabular}
 \end{table}
 
-\subsection{The rate}
+Two references help with the rate. A closed room with small leaks exchanges about 0.1 to 0.2 volumes per hour [7], and the design flow of the standard \EN{} is 1.4 to 2.1 volumes per hour for two to four people in this room [5]. I put the median between the two, at 0.5 per hour. The central 90\,\% of the prior run from 0.16 to 1.6 per hour, so the prior reaches into both ranges.
 
-Two sources help. A closed room with small leaks exchanges about 0.1 to 0.2 volumes per hour [7]. The design flow of the standard \EN{} is 1.4 to 2.1 volumes per hour for two to four people in this room [5]. I put the median between the two, at 0.5 per hour. The central 90\,\% of the prior run from 0.16 to 1.6 per hour. So the prior reaches into both ranges.
-
-\subsection{The source}
-
-One seated adult gives about 0.0052~litres of \co{} per second [2]. This is 0.0187~m\textsuperscript{3} per hour. Divided by the volume of the room, and written in ppm, it is
+For the source, I start from one seated adult, who gives about 0.0052~litres of \co{} per second [2], or 0.0187~m\textsuperscript{3} per hour. Divided by the volume of the room, and written in ppm, this is
 \[\frac{0.0187}{72.3}\times10^6=259~\text{ppm per hour}.\]
-The prior median is 1.5~adults, or 388~ppm per hour. The central 90\,\% run from 0.7 to 3.4 adults. The 1.5~adults are my own judgement.
+The prior median is 1.5~adults, or 388~ppm per hour, and the central 90\,\% run from 0.7 to 3.4 adults. The 1.5~adults are my own judgement.
 
-\subsection{The incoming air}
+For the incoming air I took $430\pm30$~ppm, because the global mean level was 400~ppm in 2015 [6] and the level in towns is higher. For the two spreads, I let the days differ by a factor of two to three. The scale of $\sigma$ comes from the accuracy of the sensor, $\pm30$~ppm up to 1250~ppm [1], and the scale of $\rho$ allows the curve to miss the excess by up to a third. The factor between the days and the scale of $\rho$ are again my own judgement.
 
-The global mean level was 400~ppm in 2015 [6]. The level in towns is higher. I took $430\pm30$~ppm.
-
-\subsection{The other parameters}
-
-The days may differ by a factor of two to three. The scale of $\sigma$ comes from the accuracy of the sensor, $\pm30$~ppm up to 1250~ppm [1]. The scale of $\rho$ allows the curve to miss the excess by up to a third. The factor between the days and the scale of $\rho$ are my own judgement.
-
-\section{The fit}
+\needspace{10\baselineskip}
+\section{Fit}
 \label{sec:fit}
 
-\subsection{How the posterior is computed}
+\subsection{Sampling and posterior}
 
-The \term{posterior} combines the prior with the readings: $p(\theta\mid y)\propto p(y\mid\theta)\,p(\theta)$. It has no simple formula here, so I draw samples from it. The method is the No-U-Turn Sampler [8] in PyMC [9]. The result is 4000 draws. Each draw is one plausible set of all parameters. The fit uses every 10th reading, 1080 in total.
+The \term{posterior} combines the prior with the readings: $p(\theta\mid y)\propto p(y\mid\theta)\,p(\theta)$. It has no simple formula here, so I draw samples from it with the No-U-Turn Sampler [8] in PyMC [9]. The fit uses every 10th reading, 1080 in total. The result is 4000 draws, and each \term{draw} is one plausible set of all parameters.
 
-\subsection{The curve without a loop}
-
-The sampler needs the gradient of the curve many times. The gradient of a long loop is slow. So the code writes the curve of one day as a sum. Let $E=C-\cout$ be the excess, and let $G_k=e^{\lambda(t_k-t_0)}$, with $t_0$ the time of the first reading. Then
-\[E_k=\frac{1}{G_k}\Bigl[E_0+\frac{g}{\lambda}\sum_{i<k}o_i\,(G_{i+1}-G_i)\Bigr].\]
+The sampler needs the gradient of the curve many times, and the gradient of a long loop is slow. So the code writes the excess $x_k$ at reading $k$ of a day as a sum. With $G_k=e^{\lambda(t_k-t_0)}$, where $t_k$ is the time of this reading and $t_0$ that of the first one,
+\[x_k=\frac{1}{G_k}\Bigl[x_0+\frac{g}{\lambda}\sum_{i<k}o_i\,(G_{i+1}-G_i)\Bigr].\]
 This is the same curve as Eq.~(\ref{eq:step}).
 
-\subsection{Did the sampler work?}
-
-I ran four chains. Each chain gave 1000 draws after 1500 warm-up draws. Three numbers test the result.
-\begin{itemize}
-\item $\hat R$ compares the spread between the chains with the spread within them. The largest value is 1.003. The usual limit is 1.01 [3].
-\item The effective sample size says how many independent draws the chains are worth. The smallest value is 1070. The usual limit is 400 [3].
-\item A divergence marks a place where the sampler could not follow the posterior well. There were none.
-\end{itemize}
-So the computation worked (Fig.~\ref{fig:chains}). This does not show that the model is right.
+I ran four chains, which are separate runs of the sampler. Each gave 1000 draws after 1500 warm-up draws (Fig.~\ref{fig:chains}). The number $\hat R$ compares the spread between the chains with the spread within them, and its largest value is 1.003, where the usual limit is 1.01 [3]. The effective sample size says how many independent draws the chains are worth. Its smallest value is 1070, and the usual lower limit is 400 [3]. A divergence marks a place where the sampler could not follow the posterior well, and there were none. So the computation worked, but this does not show that the model is right.
 
 \begin{figure}[!htb]
 \centering\includegraphics[width=\columnwidth]{office_chains.pdf}
@@ -264,9 +177,7 @@ So the computation worked (Fig.~\ref{fig:chains}). This does not show that the m
 \label{fig:chains}
 \end{figure}
 
-\subsection{What the fit finds}
-
-Table~\ref{tab:post} gives the posterior. Each posterior is narrower than its prior, so the readings add information about every parameter (Fig.~\ref{fig:priors}). They say most about \cout{} and the two errors. They say least about how much the days differ. The value of \cout{} belongs to this sensor. Its true level is known no better than the sensor.
+Table~\ref{tab:post} gives the posterior. Each posterior is narrower than its prior, so the readings add information about every parameter (Fig.~\ref{fig:priors}). They say most about \cout{} and the two errors, and least about how much the days differ. The value of \cout{} belongs to this sensor, and its true level is known no better than the sensor.
 
 \begin{table}[!htb]
 \caption{The posterior (median and 90\,\% interval).}
@@ -293,11 +204,7 @@ growing error $\rho$ & 0.20 (0.19 to 0.21)\\
 \label{fig:priors}
 \end{figure}
 
-\subsection{The rate and the source of each day}
-
-Figure~\ref{fig:days} shows the values of the single days. The lowest rate is on 3~February, and the highest is on 6~February. Their intervals are short, so the days really differ.
-
-Three days have wide intervals for the rate. Two of them are the empty weekend. The third is 10~February, because only a short morning was measured.
+Figure~\ref{fig:days} shows the values of the single days. The lowest rate is on 3~February and the highest on 6~February, and their intervals are short, so the days really differ. Three days have wide intervals for the rate. Two of them are the empty weekend, and the third is 10~February, because only a short morning was measured.
 
 \begin{figure}[!htb]
 \centering\includegraphics[width=\columnwidth]{office_days.pdf}
@@ -305,31 +212,16 @@ Three days have wide intervals for the rate. Two of them are the empty weekend. 
 \label{fig:days}
 \end{figure}
 
-\subsection{A typical day is likely to cross 1000 ppm}
+If each day has its own rate and source, instead of one pair for all days, the mean distance between the curve and the readings falls from 81 to 35~ppm. This alone proves little, because a model with 20 more parameters always fits better. The better reason is in the evenings. After the people have left, the empty room loses its \co{} at a different speed on different days, and one rate cannot describe this.
 
-The occupied room approaches the level $\cout+g/\lambda$. For the typical day, its median is about 1190~ppm. Its 90\,\% interval runs from about 950 to 1560~ppm. About nine draws in ten lie above 1000~ppm. So a full working day is likely to cross the limit, but it is not certain.
+On a typical day, the occupied room approaches the level $\cout+g/\lambda$ of Eq.~(\ref{eq:rest}). Its median is about 1190~ppm, and its 90\,\% interval runs from about 950 to 1560~ppm. About nine draws in ten lie above 1000~ppm, so a full working day is likely to cross the limit, but it is not certain. The typical rate itself stays uncertain because it is the centre of all days, and only six working days show it. On the log scale, the standard error of a mean of six values is $s_\lambda/\sqrt6=0.20$. For a 90\,\% interval, this is a factor of $e^{1.645\times0.20}=1.4$ to each side. More readings per day would not help, but more days would.
 
-\subsection{Why the typical rate stays uncertain}
+\subsection{Checks}
+\label{sec:evenings}\label{sec:alike}
 
-The typical rate is the centre of all days, and only six working days show it. On the log scale, the standard error of a mean of six values is $s_\lambda/\sqrt6=0.20$. For a 90\,\% interval, this is a factor of $e^{1.645\times0.20}=1.4$ to each side. More readings per day would not help. More days would.
+To check the solution of the equation, I compared the exact step with a numerical solver of Eq.~(\ref{eq:model}). Over ten simulated hours, the two agree within $10^{-4}$~ppm.
 
-\subsection{One rate, or one for each day?}
-
-With a rate and a source for each day, the mean distance between the curve and the readings falls from 81 to 35~ppm. This alone proves little, because a model with 20 more parameters always fits better.
-
-The better reason is in the evenings. After the people have left, the empty room loses its \co{} at a different speed on different days. One rate cannot describe this.
-
-\section{Checks}
-
-\subsection{Is the equation solved correctly?}
-
-I compared the exact step with a numerical solver of Eq.~(\ref{eq:model}). Over ten simulated hours, the two agree within $10^{-4}$~ppm.
-
-\subsection{Does the fit find known values?}
-
-I simulated readings with a chosen rate and source for each day. Then I fitted them like real data (Fig.~\ref{fig:simulated}). The rates of the six working days come back within 7\,\%, and the sources within 6\,\%. Of the 21 true values, 18 lie inside their 90\,\% intervals. About 19 are expected. The simulated errors are independent, so this test says nothing about errors that are alike.
-
-The empty weekend and the short last morning keep wide intervals. This is correct, because these days hold little information.
+To see whether the fit finds known values, I simulated readings with a chosen rate and source for each day and fitted them like real data (Fig.~\ref{fig:simulated}). The rates of the six working days come back within 7\,\%, and the sources within 6\,\%. Of the 21 true values, 18 lie inside their 90\,\% intervals, where about 19 are expected. The empty weekend and the short last morning keep wide intervals, which is correct, because these days hold little information. The simulated errors are independent, so this test says nothing about errors that are alike.
 
 \begin{figure}[!htb]
 \centering\includegraphics[width=\columnwidth]{office_simulated.pdf}
@@ -337,17 +229,12 @@ The empty weekend and the short last morning keep wide intervals. This is correc
 \label{fig:simulated}
 \end{figure}
 
-\subsection{Does the rate agree with the evenings?}
-\label{sec:evenings}
-
-After the last person has left, $o=0$. Equation~(\ref{eq:model}) then has a simple solution. With $x$ the level above the lowest level of the night,
+The evenings give the rate without any model of the people. After the last person has left, $o=0$, and Eq.~(\ref{eq:model}) has a simple solution. With $x$ now the level above the lowest level of the night,
 \begin{equation}
 x(t)=x_0\,e^{-\lambda t}\quad\Longrightarrow\quad\ln x(t)=\ln x_0-\lambda\,t.
 \label{eq:evening}
 \end{equation}
-So the logarithm falls along a straight line, and its slope is $-\lambda$. This gives the rate without any model of the people.
-
-On 9~February, the points follow a line for five hours (Fig.~\ref{fig:evening}). The slope gives 0.52 per hour. The fit gives 0.51.
+The logarithm falls along a straight line with the slope $-\lambda$. On 9~February the points follow such a line for five hours (Fig.~\ref{fig:evening}). The slope gives 0.52 per hour, and the fit gives 0.51. Figure~\ref{fig:evenings} compares the two rates for five evenings. They agree within 15\,\% on four of them, while on 2~February they differ by 28\,\%. The fit has used the same evening readings, so this check shows consistency, not new evidence.
 
 \begin{figure}[!htb]
 \centering\includegraphics[width=\columnwidth]{office_evening.pdf}
@@ -355,26 +242,17 @@ On 9~February, the points follow a line for five hours (Fig.~\ref{fig:evening}).
 \label{fig:evening}
 \end{figure}
 
-Figure~\ref{fig:evenings} compares five evenings. The two rates agree within 15\,\% on four of them. On 2~February they differ by 28\,\%. The fit has used the same evening readings. So this check shows consistency, not new evidence.
-
 \begin{figure}[!htb]
 \centering\includegraphics[width=\columnwidth]{office_evenings.pdf}
 \caption{The rate from the evening alone against the fitted rate, for five days.}
 \label{fig:evenings}
 \end{figure}
 
-\subsection{Are the sources plausible?}
+The sources can be compared with the number of people. One seated adult adds 259~ppm per hour in this room, and in this unit the sources of the working days are 1.2 to 2.6 adults. The data paper describes two occupants [1]. So the sources of most days are plausible, and the highest are a little high. The check is weak, because the prior already prefers this range.
 
-One seated adult adds 259~ppm per hour in this room. In this unit, the sources of the working days are 1.2 to 2.6 adults. The data paper describes two occupants [1]. So most days are plausible, and the highest are a little high. The check is weak, because the prior already prefers this range.
-
-\subsection{Neighbouring errors are alike}
-\label{sec:alike}
-
-The model treats the errors as independent. They are not. If one reading lies above the curve, the next one usually does too. Ten minutes apart, the correlation of two errors is 0.92 (Fig.~\ref{fig:alike}).
-
-Readings with such errors carry less information. If the correlation $r$ of neighbours falls geometrically with the distance, then for a mean, $n$ readings are worth only
+The last check concerns the errors. The model treats them as independent, but they are not. If one reading lies above the curve, the next one usually does too, and ten minutes apart the correlation of two errors is 0.92 (Fig.~\ref{fig:alike}). Readings with such errors carry less information. If the correlation $r$ of neighbours falls geometrically with the distance, then for a mean, $n$ readings are worth only
 \[n_\mathrm{eff}\approx n\,\frac{1-r}{1+r}\]
-independent ones. Here, 1080 readings are worth about 45. So the intervals of the posterior are too narrow.
+independent ones. Here, 1080 readings are worth about 45, so the intervals of the posterior are too narrow.
 
 \begin{figure}[!htb]
 \centering\includegraphics[width=\columnwidth]{office_error_alike.pdf}
@@ -385,27 +263,11 @@ independent ones. Here, 1080 readings are worth about 45. So the intervals of th
 \section{What the readings can determine}
 \label{sec:identify}
 
-\subsection{Which parameters influence the level?}
+I begin with a sensitivity analysis. A parameter influences the level if the curve changes when the parameter changes. Take an empty room with the excess $x_0$ at the start. Its level is $C(t)=\cout+x_0\,e^{-\lambda t}$, and the derivative with respect to the rate is
+\[\frac{\partial C}{\partial\lambda}=-t\,x_0\,e^{-\lambda t}.\]
+It is proportional to the excess $x_0$, so without an excess it is zero. This was the case on the weekend of 7 and 8~February. The room was empty, so $g$ had no influence, and its level was already that of the incoming air, so $\lambda$ had none either. On such a day, $\lambda$ and $g$ do not affect the \co{} level at all.
 
-\topic{sensitivity} A parameter influences the level if the curve changes when the parameter changes. Take an empty room with the excess $E_0$ at the start. Its level is $C(t)=\cout+E_0\,e^{-\lambda t}$. The derivative with respect to the rate is
-\[\frac{\partial C}{\partial\lambda}=-t\,E_0\,e^{-\lambda t}.\]
-It is proportional to the excess $E_0$. Without an excess, it is zero.
-
-This was the case on the weekend of 7 and 8~February. The room was empty, so $g$ had no influence. Its level was already that of the incoming air, so $\lambda$ had none either. On such a day, $\lambda$ and $g$ do not affect the \co{} level at all.
-
-\subsection{Can the readings determine these parameters?}
-
-\topic{identifiability} A parameter without influence leaves no trace in the readings. So the readings cannot determine it. It is not \term{identifiable} from them.
-
-The fit shows this. On 7~February the model describes the level very well. At noon, its 90\,\% band runs from 423 to 460~ppm. But the rate of the same day is almost unknown. Its 90\,\% interval runs from 0.24 to 1.63 per hour.
-
-So a good fit does not prove that the parameters are known.
-
-\subsection{The informative experiment}
-
-\topic{design} The room must be empty, and it must still hold an excess of \co. Then the excess decays, and the speed of the decay shows the rate. Figure~\ref{fig:identify} compares the two empty rooms.
-
-The evening of 9~February was such an experiment. The people had left, and the level was still high. The 90\,\% interval of the rate is only 0.49 to 0.52 per hour.
+The identifiability analysis follows from this. A parameter without influence leaves no trace in the readings, so they cannot determine it, and it is not \term{identifiable} from them. The fit shows this. On 7~February the model describes the level very well. At noon its 90\,\% \term{band}, the range that holds 90\,\% of the readings that the model expects, runs from 423 to 460~ppm. But the rate of the same day is almost unknown, with a 90\,\% interval from 0.24 to 1.63 per hour. So a good fit does not prove that the parameters are known.
 
 \begin{figure}[!htb]
 \centering\includegraphics[width=\columnwidth]{office_identify.pdf}
@@ -413,9 +275,9 @@ The evening of 9~February was such an experiment. The people had left, and the l
 \label{fig:identify}
 \end{figure}
 
-\subsection{What each situation tells}
+Experimental design asks which situation would determine the rate. The room must be empty, and it must still hold an excess of \co. Then the excess decays, and the speed of the decay shows the rate. Figure~\ref{fig:identify} compares an empty room without and with an excess. The evening of 9~February was such an experiment, because the people had left and the level was still high. The 90\,\% interval of the rate of this day is only 0.49 to 0.52 per hour.
 
-Table~\ref{tab:identify} follows from Eq.~(\ref{eq:model}). If \cout{} is known, a constant level with people gives only the ratio $g/\lambda$. Twice the source with twice the rate gives the same level. The level must change to separate the two.
+Table~\ref{tab:identify}, which follows from Eq.~(\ref{eq:model}), lists what each situation can determine. If \cout{} is known, a constant level with people gives only the ratio $g/\lambda$, because twice the source with twice the rate gives the same level. The level must change to separate the two.
 
 \begin{table}[!htb]
 \caption{What the readings of each situation can determine.}
@@ -439,42 +301,31 @@ present & rising & $\lambda$ and $g$, if both are constant\\
 \label{fig:week}
 \end{figure*}
 
-\section{The unseen week}
+\needspace{10\baselineskip}
+\section{Prediction of the unseen week}
 \label{sec:week}
 
-\subsection{How the week is predicted}
+\subsection{Result}
 
-The parameters stay as they were fitted. From the third file, the prediction uses the times, the label and the first \co{} reading. It uses no other reading.
-
-Nothing is known about a new day in advance. So each draw takes a random rate and a random source from Eq.~(\ref{eq:days}). It computes the curve with Eq.~(\ref{eq:step}) and adds a random error from Eq.~(\ref{eq:error}). This gives 4000 simulated weeks. They are a sample of
+The parameters stay as they were fitted. From the third file, the prediction uses the times, the label and the first \co{} reading, but no other reading. Nothing is known about a new day in advance. So each draw takes a random rate and a random source from Eq.~(\ref{eq:days}), computes the curve with Eq.~(\ref{eq:step}) and adds a random error from Eq.~(\ref{eq:error}). This gives 4000 simulated weeks, which are a sample of
 \[p(y^\mathrm{new}\mid y)=\int p(y^\mathrm{new}\mid\theta)\,p(\theta\mid y)\,d\theta.\]
-The prediction is their median at each minute. The band holds the central 90\,\% (Fig.~\ref{fig:week}).
+The prediction is their median at each minute, and the band holds the central 90\,\% (Fig.~\ref{fig:week}).
 
-\subsection{The result}
-
-The criterion was given: a prediction is good if it is within 25\,\% of the reading. I compare the model with a flat line at \cout. The flat line assumes that nobody ever comes.
-
-The model reaches 52\,\%, and the flat line reaches 42\,\% (Fig.~\ref{fig:scores}). In the occupied room, the model is clearly better. In the empty room, the two are almost equal. The room is empty in 79\,\% of the minutes, so the empty room decides the total.
-
-The simple model with one rate for all days also reaches 52\,\%. So this week cannot decide between the two models.
+The criterion is not my own choice: a prediction counts as good if it is within 25\,\% of the reading. I compare the model with a \term{flat line} at \cout, which assumes that nobody ever comes. The model reaches 52\,\%, and the flat line reaches 42\,\% (Fig.~\ref{fig:scores}). In the occupied room the model is clearly better, while in the empty room the two are almost equal. The room is empty in 79\,\% of the minutes, so the empty room decides the total. The simple model with one rate for all days also reaches 52\,\%, so this week cannot decide between the two models.
 
 \begin{figure}[!htb]
 \centering\includegraphics[width=\columnwidth]{office_scores.pdf}
-\caption{Share of the minutes in which a prediction is within 25\,\% of the reading (numbers of the condensed report).}
+\caption{Share of the minutes in which a prediction is within 25\,\% of the reading (numbers of the first run, see the end of the article).}
 \label{fig:scores}
 \end{figure}
 
-\subsection{The band is too narrow}
+The band should hold 90\,\% of the readings, but it holds only 45\,\%, with 76\,\% in the occupied room and 37\,\% in the empty room. So the model is too sure of itself, and the empty room is the main problem. After the evening decay, the band there is only $\pm18$~ppm wide, because the empty room was very steady in the fitted days from which the model learned.
 
-The band should hold 90\,\% of the readings. It holds only 45\,\%: 76\,\% in the occupied room and 37\,\% in the empty room. So the model is too sure of itself.
+\subsection{Misses and their likely reason}
 
-The empty room is the main problem. After the evening decay, the band there is only $\pm18$~ppm wide. The model learned this from the fitted days, in which the empty room was very steady.
-
-\subsection{The empty room rises}
-
-On Sunday, 15~February, nobody is in the room. Still, the level climbs by 200~ppm (Fig.~\ref{fig:sunday}). The model cannot follow this. With $o=0$, Eq.~(\ref{eq:model}) gives
+On Sunday, 15~February, nobody is in the room, and still the level climbs by 200~ppm (Fig.~\ref{fig:sunday}). The model cannot follow this. With $o=0$, Eq.~(\ref{eq:model}) gives
 \[\frac{dC}{dt}=\lambda\,(\cout-C)\le0\quad\text{for}\ C\ge\cout.\]
-An empty room above \cout{} can only fall, whatever the parameters are.
+An empty room above \cout{} can only fall, whatever the parameters are. In the occupied room the model misses in the other direction, because on some days the level rises much less than predicted. On 13~February the prediction reaches about 1100~ppm, while the room stays below 720~ppm.
 
 \begin{figure}[!htb]
 \centering\includegraphics[width=\columnwidth]{office_sunday.pdf}
@@ -482,43 +333,17 @@ An empty room above \cout{} can only fall, whatever the parameters are.
 \label{fig:sunday}
 \end{figure}
 
-\subsection{The occupied room rises less}
+The likely reason is the door. The data paper reports one difference between the files [1]. During the occupied hours, the door was mostly closed in the fitted files and mostly open in the predicted file. Through an open door, the room exchanges air with the corridor, where the level is not \cout{} and not constant. This could explain both misses. But it is an explanation, not a result, because the data hold no record of the door.
 
-On some days, the occupied room rises much less than predicted. On 13~February, the prediction reaches about 1100~ppm. The room stays below 720~ppm.
+The label of the last night is also doubtful. It says that the room is empty, but the level stays high for eleven hours, between about 1200 and 1600~ppm in the hourly mean.
 
-\subsection{The likely reason is the door}
+The rise of the empty room is not the only problem. In the first half of the week, before it starts, 75\,\% of the predictions are good, but the flat line reaches 76\,\%. In the occupied minutes of this half, the model reaches 23\,\% and the flat line 27\,\%. I chose this split after I had seen the rise, so it is a diagnosis, not a test.
 
-The data paper reports one difference between the files [1]. During the occupied hours, the door was mostly closed in the fitted files. In the predicted file, it was mostly open.
+Later, I made one more run as a test with the door closed. I fitted only 4 to 10~February and predicted 2 to 4~February, and the door was mostly closed in both parts. The model now reaches 91\,\%, against 51\,\% for the flat line, and the band holds 93\,\% of the readings. So the model predicts new days of this room if the conditions stay the same. The test is short, with only three days, and the last of them continues in the fitted file.
 
-Through an open door, the room exchanges air with the corridor. The level in the corridor is not \cout, and it is not constant. This could explain both misses. But it is an explanation, not a result, because the data hold no record of the door.
+\subsection{The 25\,\% criterion}
 
-\subsection{The label of the last night}
-
-In the last night, the label says that the room is empty. But the level stays high for eleven hours, between about 1200 and 1600~ppm in the hourly mean. So this label is doubtful.
-
-\subsection{The days before the rise}
-
-In the first half of the week, the empty room does not rise yet. There, 75\,\% of the predictions are good, but the flat line reaches 76\,\%. In the occupied minutes, it is 23\,\% for the model and 27\,\% for the flat line. So the rise is not the only problem.
-
-I chose this split after I had seen the rise. It is a diagnosis, not a test.
-
-\subsection{A test with the door closed}
-
-Later, I made one more run. I fitted only 4 to 10~February and predicted 2 to 4~February. The door was mostly closed in both parts.
-
-The model now reaches 91\,\%, against 51\,\% for the flat line. The band holds 93\,\% of the readings. So the model predicts new days of this room if the conditions stay the same. The test is short, with only three days. The last of them continues in the fitted file.
-
-\section{How to judge a prediction}
-
-\subsection{Is the 25\,\% criterion fair?}
-
-I think that it is not, for four reasons.
-\begin{enumerate}
-\item The room is mostly empty, so the empty room decides the result.
-\item Doing nothing passes. A flat line at 443~ppm is accepted for every reading between about 354 and 590~ppm (Fig.~\ref{fig:criterion}).
-\item The tolerance is a share of the reading. It is strictest in the empty room, where nothing has to be decided.
-\item It ignores the uncertainty that the model states.
-\end{enumerate}
+I think that the criterion is not fair, for four reasons. The first is that the room is mostly empty, so the empty room decides the result. The second is that doing nothing passes: a flat line at 443~ppm is accepted for every reading between about 354 and 590~ppm (Fig.~\ref{fig:criterion}). The tolerance is also a share of the reading, which makes it strictest in the empty room, where nothing has to be decided. And the criterion ignores the uncertainty that the model states.
 
 \begin{figure}[!htb]
 \centering\includegraphics[width=\columnwidth]{office_criterion.pdf}
@@ -526,14 +351,12 @@ I think that it is not, for four reasons.
 \label{fig:criterion}
 \end{figure}
 
-\subsection{What I would use}
-
 I would measure the error relative to the flat line. With $m_t$ the prediction,
 \[\text{skill}=1-\frac{\sum_t|m_t-y_t|}{\sum_t|\cout-y_t|}.\]
-A perfect prediction has the skill 1. The flat line has the skill 0. I would report the skill together with the share of readings inside the band (Table~\ref{tab:week}). In the occupied minutes the skill is 0.44. So the model explains a part of what people add.
+A perfect prediction has the skill 1, and the flat line has the skill 0. I would report the skill together with the share of readings inside the band (Table~\ref{tab:week}). In the occupied minutes the skill is 0.44, so the model explains a part of what people add.
 
 \begin{table}[!htb]
-\caption{The unseen week by both measures. The first three rows are the numbers of the condensed report. The skill was computed later, from the saved draws.}
+\caption{The unseen week by both measures. The first three rows are the numbers of the first run (see the end of the article). The skill was computed later, from the saved draws.}
 \label{tab:week}
 \centering\footnotesize
 \begin{tabular}{@{}lrrr@{}}
@@ -554,32 +377,22 @@ skill of the model & 0.20 & 0.44 & 0.09\\
 \label{fig:steps}
 \end{figure*}
 
-\section{9 February with more fresh air}
+\needspace{10\baselineskip}
+\section{More fresh air on 9~February}
 \label{sec:air}
 
-\subsection{A question about a changed day}
+\subsection{Method}
 
-\topic{counterfactual} What would 9~February have looked like with more fresh air? The people and the incoming air stay the same. Only the rate changes, by a constant increase $\Delta\lambda$ from the first occupied minute.
+The third task is a counterfactual analysis: what would 9~February have looked like with more fresh air? The people and the incoming air stay the same. Only the rate changes, by a constant increase $\Delta\lambda$ from the first occupied minute on. Nobody observed this changed day, but the real day was observed, and this helps. The calculation has three steps [4] (Fig.~\ref{fig:steps}). I find out what happened on this day, change only the air, and compute the day again.
 
-Nobody observed this changed day. But the real day was observed, and this helps. The calculation has three steps [4] (Fig.~\ref{fig:steps}):
-\begin{enumerate}
-\item Find out what happened on this day.
-\item Change only the air.
-\item Compute the day again.
-\end{enumerate}
-
-\subsection{Step 1: recover the source}
-
-The fit gives this day the rate $\lambda_9=0.51\ph$ and one constant source. But the real people came and went. With the constant source, the level could never exceed about 1750~ppm. The sensor reached 2028~ppm.
-
-So I ask which source reproduces the measured curve exactly. Equation~(\ref{eq:step}) can be solved for the target. With $a=e^{-\lambda_9\Delta t}$,
+The first step is to recover the source. The fit gives this day the rate $\lambda_9=0.51\ph$ and one constant source, but the real people came and went. With the constant source, the level could never exceed about 1750~ppm, while the sensor reached 2028~ppm. So I ask which source reproduces the measured curve exactly. With $a=e^{-\lambda_9\Delta t}$, Eq.~(\ref{eq:step}) can be solved for the target:
 \[T_k=\frac{C_{k+1}-a\,C_k}{1-a}.\]
-The target contains the source, $T_k=\cout+g_k/\lambda_9$. This gives the source in each step:
+The target contains the source, $T_k=\cout+g_k/\lambda_9$, and this gives the source in each step:
 \begin{equation}
 g_k=\lambda_9\left(\frac{C_{k+1}-a\,C_k}{1-a}-\cout\right).
 \label{eq:source}
 \end{equation}
-It is highest in the afternoon, at about four seated adults (Fig.~\ref{fig:source}). In the evening it is close to zero, as the label says.
+The source is highest in the afternoon, at about four seated adults (Fig.~\ref{fig:source}). In the evening it is close to zero, as the label says.
 
 \begin{figure}[!htb]
 \centering\includegraphics[width=\columnwidth]{office_source.pdf}
@@ -587,15 +400,9 @@ It is highest in the afternoon, at about four seated adults (Fig.~\ref{fig:sourc
 \label{fig:source}
 \end{figure}
 
-\subsection{Why I keep the source, not the misfit}
+One could instead keep the constant source and add the misfit in ppm. But such a misfit stays the same, whatever the air does, while a source is diluted by more air, as with real people. The choice matters. The constant source alone would give an increase of 0.73 instead of 1.32 per hour, but its curve misses the peak of the day.
 
-There is a second way. One could keep the constant source and add the misfit in ppm. But such a misfit stays the same, whatever the air does. A source is different. More air dilutes it, as with real people.
-
-The choice matters. The constant source alone would give an increase of 0.73 instead of 1.32 per hour, but its curve misses the peak of the day.
-
-\subsection{Step 2: change only the air}
-
-The new day starts from the same first reading. It has the same source $g_k$ and the larger rate $\lambda_9+\Delta\lambda$:
+The second step changes only the air. The new day starts from the same first reading, and it has the same source $g_k$ and the larger rate $\lambda_9+\Delta\lambda$:
 \begin{equation}
 \begin{aligned}
 C'_{k+1}&=T'_k+(C'_k-T'_k)\,e^{-(\lambda_9+\Delta\lambda)\Delta t},\\
@@ -604,20 +411,16 @@ T'_k&=\cout+\frac{g_k}{\lambda_9+\Delta\lambda}.
 \label{eq:replay}
 \end{equation}
 
-\subsection{Step 3: find the smallest increase}
-
-More air lowers the peak of the day. So each posterior draw $i$ has one smallest increase $\Delta\lambda^{(i)}$ that is enough. The answer must be enough for 90\,\% of the draws:
+The third step computes the day with this equation and finds the smallest increase that is enough. More air lowers the peak of the day, so each posterior draw $i$ has one such smallest increase $\Delta\lambda^{(i)}$. The answer must be enough for 90\,\% of the draws:
 \begin{equation}
 P\bigl(\Delta\lambda^{(i)}\le\Delta\lambda\bigr)\ge0.90.
 \label{eq:answer}
 \end{equation}
 I take the smallest such value, in steps of 0.01 per hour.
 
-\subsection{The answer}
+\subsection{Result}
 
-9~February needs 1.32 more air changes per hour. As a flow, this is $1.32\times72.3=95.4$\flow. Rounded up, it is 96\flow, or 27~litres per second.
-
-The measured level was above 1000~ppm for ten hours. With more air, the peak is 993~ppm (Fig.~\ref{fig:air}).
+The day needs 1.32 more air changes per hour. As a flow, this is $1.32\times72.3=95.4$\flow, which I round up to 96\flow, or 27~litres per second. The measured level was above 1000~ppm for ten hours, and with more air the peak is 993~ppm (Fig.~\ref{fig:air}). All draws need almost the same increase (Fig.~\ref{fig:needs}), because the informative evening of this day fixes the rate.
 
 \begin{figure}[!htb]
 \centering\includegraphics[width=\columnwidth]{office_more_air.pdf}
@@ -625,25 +428,17 @@ The measured level was above 1000~ppm for ten hours. With more air, the peak is 
 \label{fig:air}
 \end{figure}
 
-All draws need almost the same increase (Fig.~\ref{fig:needs}). The reason is the informative evening of this day. It fixes the rate.
-
 \begin{figure}[!htb]
 \centering\includegraphics[width=\columnwidth]{office_needs.pdf}
 \caption{The smallest sufficient increase of each of the 4000 draws.}
 \label{fig:needs}
 \end{figure}
 
-\subsection{A check by hand}
-
-Between 14:30 and 16:30, the source is about 1000~ppm per hour. In two hours the level almost reaches its target. At the limit, the air must remove what the people add:
+The answer can be checked by hand. Between 14:30 and 16:30, the source is about 1000~ppm per hour, and in two hours the level almost reaches its target. At the limit, the air must remove what the people add:
 \[(\lambda_9+\Delta\lambda)(1000-443)=1000.\]
-This gives $\Delta\lambda\approx1000/557-0.51=1.29$ per hour. It is close to the full result.
+This gives $\Delta\lambda\approx1000/557-0.51=1.29$ per hour, which is close to the full result.
 
-\subsection{Is this normal ventilation?}
-
-The total rate becomes $0.51+1.32=1.83$ per hour. The standard \EN{} gives the design flow of an ordinary office [5]. It asks for 7~litres per second for each person, and 0.7 for each square metre of floor. This room has 20.5~m\textsuperscript{2}. With two to four people, the design rate is 1.4 to 2.1 per hour.
-
-So the new rate is normal for an office. But it is higher than the rate of every measured working day (Fig.~\ref{fig:standard}).
+The total rate becomes $0.51+1.32=1.83$ per hour. For the design flow of an ordinary office, the standard \EN{} asks for 7~litres per second for each person, and 0.7 for each square metre of floor [5]. This room has 20.5~m\textsuperscript{2}, so with two to four people the design rate is 1.4 to 2.1 per hour. The new rate is therefore normal for an office, but it is higher than the rate of every measured working day (Fig.~\ref{fig:standard}). In their measured hours, the other working days need at most 0.48 per hour more, so 9~February is by far the most demanding day. Two of the others, 2 and 4~February, are only partly measured.
 
 \begin{figure}[!htb]
 \centering\includegraphics[width=\columnwidth]{office_standard.pdf}
@@ -651,17 +446,7 @@ So the new rate is normal for an office. But it is higher than the rate of every
 \label{fig:standard}
 \end{figure}
 
-\subsection{The other working days}
-
-In their measured hours, the other working days need at most 0.48 per hour more. So 9~February is by far the most demanding day. Two of the others, 2 and 4~February, are only partly measured.
-
-\subsection{The same kind of question for an empty day}
-
-What would the empty 7~February have looked like with people from 09:00 to 18:00? I use the same 4000 draws that describe the empty day so well.
-
-At 18:00, the 90\,\% band now runs from about 660 to 2700~ppm (Fig.~\ref{fig:whatif}). The rate and the source of this day are not known, and now they matter.
-
-So a model can describe the observed situation accurately and still be very uncertain about a changed one. For 9~February the changed day is much less uncertain, because the evening had determined the rate.
+The same kind of question can be asked for the empty 7~February, now with people in the room from 09:00 to 18:00. I use the same 4000 draws that describe the empty day so well. At 18:00, the 90\,\% band runs from about 660 to 2700~ppm (Fig.~\ref{fig:whatif}), because the rate and the source of this day are not known, and now they matter. So a model can describe the observed situation accurately and still be very uncertain about a changed one. For 9~February the changed day is much less uncertain, because the evening had determined the rate.
 
 \begin{figure}[!htb]
 \centering\includegraphics[width=\columnwidth]{office_what_if.pdf}
@@ -669,21 +454,12 @@ So a model can describe the observed situation accurately and still be very unce
 \label{fig:whatif}
 \end{figure}
 
-\section{What the answer depends on}
+\section{Sensitivity of the answer}
 \label{sec:sensitivity}
 
-\subsection{What the 90\,\% means}
+The probability of 90\,\% in the answer covers two unknowns of 9~February, the rate $\lambda_9$ and the incoming air \cout. Both are known well, so the answer has a narrow interval. But this probability holds only inside the model, and it rests on three assumptions. The first is that the air exchange during the day equals the rate of the empty evening. The second is that all the extra \co{} came from people, and the third is that the sensor is right near 1000~ppm.
 
-The 90\,\% covers two unknowns of 9~February: the rate $\lambda_9$ and the incoming air \cout. Both are known well, so the interval is narrow. But the 90\,\% holds only inside the model. It rests on three assumptions.
-\begin{enumerate}
-\item The air exchange during the day equals the rate of the empty evening.
-\item All the extra \co{} came from people.
-\item The sensor is right near 1000~ppm.
-\end{enumerate}
-
-\subsection{One change at a time}
-
-\topic{sensitivity} Which assumption influences the answer most? I change one assumption at a time and repeat the calculation. Figure~\ref{fig:assumptions} shows the results. The rate during the day moves the answer most. The next subsections explain the changes one by one.
+For a sensitivity analysis of the answer, I change one assumption at a time and repeat the calculation (Fig.~\ref{fig:assumptions}). The rate during the day moves the answer most.
 
 \begin{figure}[!htb]
 \centering\includegraphics[width=\columnwidth]{office_assumptions.pdf}
@@ -691,42 +467,22 @@ The 90\,\% covers two unknowns of 9~February: the rate $\lambda_9$ and the incom
 \label{fig:assumptions}
 \end{figure}
 
-\subsection{The rate during the day}
-
-The rate was measured in the evening, when the room was empty. During the day it could have been different. With 0.20 per hour, the answer falls to 0.76. With 0.70 per hour, it rises to 1.64.
-
-Why does a higher rate need \emph{more} extra air? The measured level is fixed. With more air exchange, the people must have added more \co{} to reach this level. Then more air is needed to remove it.
-
-A formula shows the same. Let $r$ be the rise of the level per hour, and $x$ its excess. The source is $r+\lambda x$. At the limit, the new rate must remove it at an excess of 557~ppm:
+This rate was measured in the evening, when the room was empty, and during the day it could have been different. With 0.20 per hour the answer falls to 0.76, and with 0.70 per hour it rises to 1.64. A higher rate needs \emph{more} extra air because the measured level is fixed. With more air exchange, the people must have added more \co{} to reach this level, and then more air is needed to remove it. A formula shows the same. Let $r$ be the rise of the level per hour, and $x$ its excess. The source is $r+\lambda x$, and at the limit the new rate must remove it at an excess of 557~ppm:
 \[\Delta\lambda=\frac{r+\lambda\,(x-557)}{557}.\]
-Above 1000~ppm, $x$ is larger than 557. So $\Delta\lambda$ grows with $\lambda$.
+Above 1000~ppm, $x$ is larger than 557, so $\Delta\lambda$ grows with $\lambda$.
 
-\subsection{The number of people}
+The number of people is connected with this rate. The recovered source reaches four adults in the afternoon, but the data paper describes two occupants [1]. Perhaps there were visitors, or the room exchanged less air in that afternoon than in the evening. With 0.20 per hour during the day, the source would be 2.3 adults, and the answer 0.76. The record cannot decide between the two, but a count of the people would.
 
-The recovered source reaches four adults in the afternoon. The data paper describes two occupants [1]. Perhaps there were visitors. Or the room exchanged less air in that afternoon than in the evening.
+The interval of $\lambda_9$ is too narrow, because neighbouring errors are alike (Section~\ref{sec:alike}). I repeated the calculation with an interval five times as wide, because $\sqrt{1080/45}\approx5$. The answer is then 1.40 per hour, or 102\flow. The increase of 1.32 would be enough with a probability of only about 63\,\%.
 
-With 0.20 per hour during the day, the source would be 2.3 adults, and the answer 0.76. The record cannot decide between the two. A count of the people would.
+The limit of 1000~ppm is an absolute value, so the accuracy of the sensor matters. It is $\pm30$~ppm up to 1250~ppm, and $\pm(5\,\%+30~\text{ppm})$ above [1]. If all readings are too low by this error, the answer is 1.56, and if they are too high, it is 1.10. The range of the sensor ends at 2000~ppm [10], and on this day 41 readings are higher. If I set them to 2000, the answer is 1.28.
 
-\subsection{The width of the interval}
+Two choices of mine matter little. I used every 5th reading instead of every 10th, and I also moved the prior median of the rate to 2 per hour. The answer was again 1.32 in both runs.
 
-Neighbouring errors are alike, so the interval of $\lambda_9$ is too narrow. I repeated the calculation with an interval five times as wide, because $\sqrt{1080/45}\approx5$. The answer is then 1.40 per hour, or 102\flow. The increase of 1.32 would be enough with a probability of only about 63\,\%.
-
-\subsection{The sensor}
-
-The limit of 1000~ppm is an absolute value, so the accuracy of the sensor matters. It is $\pm30$~ppm up to 1250~ppm, and $\pm(5\,\%+30~\text{ppm})$ above [1]. If all readings are too low by this error, the answer is 1.56. If they are too high, it is 1.10.
-
-The range of the sensor ends at 2000~ppm [10]. On this day, 41 readings are higher. If I set them to 2000, the answer is 1.28.
-
-\subsection{My own choices}
-
-Two choices of mine matter little. I used every 5th reading instead of every 10th. I also moved the prior median of the rate to 2 per hour. The answer was again 1.32 in both runs.
-
-\section{What to measure next}
+\section{Discussion}
 \label{sec:design}
 
-\subsection{Each weak point needs its own measurement}
-
-\topic{design} The model misses in some places, and the reasons are only likely. A new measurement should test exactly these reasons. Table~\ref{tab:limits} gives one for each weak point.
+The model misses in some places, and the reasons are only likely. In an experimental design for this office, a new measurement should test exactly these reasons, and Table~\ref{tab:limits} gives one for each weak point. One weak point is not in the table, because it needs no measurement. The intervals are too narrow, since the model treats the errors as independent, and here the error model must change.
 
 \begin{table}[!htb]
 \caption{Where the model is weak, and what would help.}
@@ -734,73 +490,28 @@ Two choices of mine matter little. I used every 5th reading instead of every 10t
 \footnotesize
 \begin{tabularx}{\columnwidth}{@{}>{\RaggedRight\arraybackslash}X >{\RaggedRight\arraybackslash}X >{\RaggedRight\arraybackslash}p{2.35cm}@{}}
 \toprule
-Weak point & Likely reason & What I would measure\\
+Weak point & Likely reason & What I would \mbox{measure}\\
 \midrule
 The peak of 9~February & one source for the whole day & the number of people\\
-The occupied room in the new week & more air exchange than before & the state of the door\\
-The empty room in the new week & the incoming air is not at \cout & the level in the corridor\\
+The occupied room in the unseen week & more air exchange than before & the state of the door\\
+The empty room in the unseen week & the incoming air is not at \cout & the level in the corridor\\
 The rate during the day & known only from the evenings & the supply flow, or a tracer gas\\
 Other rooms and seasons & one room, two weeks in winter & the same record in other rooms\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-One weak point needs no measurement. The intervals are too narrow, because the model treats the errors as independent. Here the error model must change.
+The new total rate is above every rate in the data, and nobody has seen this room with so much air. The answer is therefore an extrapolation, and the level should be measured again after the change.
 
-\subsection{Test the change itself}
+In this office, the level of the empty weekend is known well, while the rate and the source of these days stay uncertain. This pattern is not special to \co. I met it in two projects, this one and one on heat conduction, where the wall temperature can be estimated well but the parameters of the function that builds it stay uncertain. I expect the same in a third project, on nanoparticles in a cell chip, where the measured data are known well but rates such as the uptake $k_\mathrm{up}$ and the release $k_\mathrm{rel}$ may stay uncertain. This is what I expect, not a result.
 
-The new total rate is above every rate in the data. Nobody has seen this room with so much air. So the answer is an extrapolation. After the change, the level should be measured again.
+\section{Conclusion}
 
-\section{The advice in plain words}
+My advice is to add about 96 cubic metres of fresh air per hour to this office while it is in use. For a day like 9~February, the model is 90\,\% sure that this is enough, if the room exchanged as much air during the day as in the evening. I am less sure than the model, because its errors are correlated. With the wider interval, the day needs 102\flow. On quieter days less air is enough, and a supply that follows the number of people would save heating.
 
-Add about 96 cubic metres of fresh air per hour to this office while it is in use. For a day like 9~February, the model is 90\,\% sure that this is enough. This holds if the room exchanged as much air during the day as in the evening.
+The sensitivity analysis shows that the answer for 9~February depends most on the rate during the day. On an empty weekend without an excess, the rate and the source do not affect the level at all, so the level of the weekend is known well, but its rate is not. The evening of 9~February has an excess, and it determines the rate. The informative experiment is therefore an empty room with an excess of \co. A count of the people and a sensor in the corridor would help next. We can predict a changed day only if the readings have determined the parameters that the change makes important.
 
-I am less sure than the model, because its errors are correlated. With the wider interval, the day needs 102\flow.
-
-On quieter days, less air is enough. A supply that follows the number of people would save heating.
-
-\section{What matters most}
-
-\subsection{The four questions in this office}
-
-\card{sensitivity}{On an empty weekend without an excess, the rate and the source do not affect the level at all. On 9~February, the answer depends most on the rate during the day.}
-
-\card{identifiability}{The level of the weekend is known well, but its rate is not. The evening of 9~February has an excess, so it determines the rate.}
-
-\card{design}{The informative experiment is an empty room with an excess of \co. A count of the people and a sensor in the corridor would help next.}
-
-\card{counterfactual}{We can predict a changed day only if the readings have determined the parameters that the change makes important.}
-
-\subsection{The same pattern in other models}
-
-This pattern is not special to \co. I met it in two projects, and I expect it in a third (Table~\ref{tab:three}). The measured quantity can be estimated well, while the parameters behind it stay uncertain.
-
-\begin{table}[!htb]
-\caption{The same pattern in three models. The third row is what I expect, not a result.}
-\label{tab:three}
-\footnotesize
-\begin{tabularx}{\columnwidth}{@{}>{\RaggedRight\arraybackslash}p{1.75cm} >{\RaggedRight\arraybackslash}X >{\RaggedRight\arraybackslash}X@{}}
-\toprule
-Project & Known well & Still uncertain\\
-\midrule
-\co{} in an office & the level of the empty weekend & the rate and the source of these days\\
-Heat conduction & the wall temperature & the parameters of the function that builds it\\
-Nanoparticles in a cell chip & the measured data & rates such as the uptake $k_\mathrm{up}$ and the release $k_\mathrm{rel}$\\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\section{About the numbers}
-
-The results of the fit, the prediction and the answer are those of the first run, which the condensed report describes (\code{office\_report\_condensed.pdf}). The figures except Fig.~\ref{fig:scores}, the intervals of Section~\ref{sec:identify} and the changed 7~February come from a later run of the same model on another computer. Its draws are in the repository.
-
-The numbers of the later run differ slightly. Of all minutes, 53\,\% are within 25\,\% instead of 52\,\%. Of the occupied minutes, it is 51\,\% instead of 46\,\%. The occupied share moves most, because each new day draws its rate and source at random. With 120 other sets of random numbers, it lies between 46 and 52\,\%.
-
-The answer for 9~February is 1.32 per hour in both runs.
-
-\section*{References}
-{\footnotesize\raggedright
-\begin{enumerate}[label={[\arabic*]},leftmargin=2em]
+\begin{references}
 \item L.~M. Candanedo, V.~Feldheim, Accurate occupancy detection of an office room from light, temperature, humidity and \co{} measurements using statistical learning models, \textit{Energy and Buildings} 112 (2016) 28--39.
 Data: UCI Machine Learning Repository, doi:10.24432/C5X01N, CC~BY~4.0.
 \item A.~Persily, L.~de~Jonge, Carbon dioxide generation rates for building occupants, \textit{Indoor Air} 27 (2017) 868--879.
@@ -812,5 +523,11 @@ Data: UCI Machine Learning Repository, doi:10.24432/C5X01N, CC~BY~4.0.
 \item M.~D. Hoffman, A.~Gelman, The No-U-Turn Sampler, \textit{Journal of Machine Learning Research} 15 (2014) 1593--1623.
 \item O.~Abril-Pla et al., PyMC: a modern and comprehensive probabilistic programming framework in Python, \textit{PeerJ Computer Science} 9 (2023) e1516.
 \item Amphenol, data sheet of the Telaire 6613 \co{} module.
-\end{enumerate}}
+\end{references}
+
+\section*{Data and code}
+
+{\footnotesize The data, the code (\code{co2\_room.ipynb} and \code{co2\_room.py}), the saved draws and a statement on the tools that I used (\code{TOOLS.md}) are in the repository of this article.
+
+The results of the fit, the prediction and the answer are those of the first run, which the condensed report describes (\code{office\_report\_condensed.pdf}). The figures except Fig.~\ref{fig:scores}, the intervals of Section~\ref{sec:identify} and the changed 7~February come from a later run of the same model on another computer, and the saved draws are from this run. Its numbers differ slightly. Of all minutes, 53\,\% are within 25\,\% instead of 52\,\%, and of the occupied minutes 51\,\% instead of 46\,\%. The occupied share moves most, because each new day draws its rate and source at random. With 120 other sets of random numbers, it lies between 46 and 52\,\%. The answer for 9~February is 1.32 per hour in both runs.\par}
 \end{document}

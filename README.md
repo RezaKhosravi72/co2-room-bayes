@@ -1,8 +1,8 @@
 # CO₂ and fresh air in real rooms
 
-A small Bayesian model, tested on public CO₂ records of an office, a bedroom, a second office and a laboratory.
+This project studies five public data sets with one small Bayesian model. The rooms are an office, a bedroom, a second office and a laboratory. The first office is studied twice, with the two weeks swapped.
 
-**Start here:** [condensed office report](1_office/office_report_condensed.pdf) (3 pages) · [full office report](1_office/office_report.pdf) (11 pages) · [notebook](1_office/co2_room.ipynb)
+**Start here:** [article on the office](1_office/office_report.pdf) · [its short version](1_office/office_report_condensed.pdf) (3 pages) · [notebook](1_office/co2_room.ipynb)
 
 ## The problem
 
@@ -39,15 +39,15 @@ The fit gives a probability distribution for each unknown (NUTS in PyMC). Each d
 
 ## The data sets
 
-Each folder holds one data set with its report, notebook, script, data and results. The code is the same in all folders. Only the settings change.
+Each folder holds one data set with its article, notebook, script, data and results. The code is the same in all folders. Only the settings change.
 
 | Folder | Known about the people | Fitted | Predicted | Read |
 |---|---|---|---|---|
-| [1_office](1_office) | occupied or empty | 2 to 10 February 2015 | 11 to 18 February 2015 | [report](1_office/office_report.pdf), [notebook](1_office/co2_room.ipynb) |
-| [2_office_swapped](2_office_swapped) | occupied or empty | 11 to 18 February 2015 | 2 to 10 February 2015 | [report](2_office_swapped/swapped_weeks_report.pdf), [notebook](2_office_swapped/co2_swap.ipynb) |
-| [3_bedroom](3_bedroom) | occupied or empty | 6 days, January and February 2023 | the next 36 hours | [report](3_bedroom/bedroom_report.pdf), [notebook](3_bedroom/co2_bedroom.ipynb) |
-| [4_head_count](4_head_count) | the number of people | 5 days, December 2017 | 10 January 2018 | [report](4_head_count/head_count_report.pdf), [notebook](4_head_count/co2_count.ipynb) |
-| [5_laboratory](5_laboratory) | the number of people | 12 days, October and November 2025 | 3 later days | [report](5_laboratory/laboratory_report.pdf), [notebook](5_laboratory/co2_lab.ipynb) |
+| [1_office](1_office) | occupied or empty | 2 to 10 February 2015 | 11 to 18 February 2015 | [article](1_office/office_report.pdf), [notebook](1_office/co2_room.ipynb) |
+| [2_office_swapped](2_office_swapped) | occupied or empty | 11 to 18 February 2015 | 2 to 10 February 2015 | [article](2_office_swapped/swapped_weeks_report.pdf), [notebook](2_office_swapped/co2_swap.ipynb) |
+| [3_bedroom](3_bedroom) | occupied or empty | 6 days, January and February 2023 | the next 36 hours | [article](3_bedroom/bedroom_report.pdf), [notebook](3_bedroom/co2_bedroom.ipynb) |
+| [4_head_count](4_head_count) | the number of people | 5 days, December 2017 | 10 January 2018 | [article](4_head_count/head_count_report.pdf), [notebook](4_head_count/co2_count.ipynb) |
+| [5_laboratory](5_laboratory) | the number of people | 12 days, October and November 2025 | 3 later days | [article](5_laboratory/laboratory_report.pdf), [notebook](5_laboratory/co2_lab.ipynb) |
 
 ## The results
 
@@ -57,13 +57,13 @@ Each folder holds one data set with its report, notebook, script, data and resul
 
 | Data set | 1. Fit: air changes per hour | 1. Fit: mean error | 2. Predict: within 25 % (flat line) | 3. Ventilate: more fresh air | Can I use the answer to task 3? |
 |---|---|---|---|---|---|
-| Office | 0.6 | 35 ppm | 52 % (42 %) | 96 m³/h | **Yes**, under the assumptions in the report |
+| Office | 0.6 | 35 ppm | 52 % (42 %) | 96 m³/h | **Yes**, under the assumptions in the article |
 | Office, swapped | not determined | 88 ppm | 24 % (19 %) | 58 m³/h | **No.** The sampler fails its checks. |
 | Bedroom | 0.9 | 117 ppm | 84 % (59 %) | 156 m³/h | **No.** It needs almost four adults in a small bedroom. |
 | Head count | 0.7 | 28 ppm | 96 % (79 %) | 34 m³/h | **Only as a range**, 28 to 70 m³/h |
 | Laboratory | 2.1 | 65 ppm | 88 % (19 %) | 100 m³/h | **No.** The ventilation changes many times a day. |
 
-The air changes are those of a typical day. The 52 % are from the first run, which the reports describe. The saved draws in this repository give 53 %.
+The air changes are those of a typical day. The 52 % are from the first run, which the article describes. The saved draws in this repository give 53 %.
 
 **A good prediction does not make the answer to task 3 reliable.** The bedroom and the laboratory are predicted well, but their answers cannot be used. The four analyses in the next section say why.
 
@@ -71,10 +71,10 @@ The air changes are those of a typical day. The 52 % are from the first run, whi
 
 | Analysis | Question | What these rooms show | Read more |
 |---|---|---|---|
-| **Sensitivity analysis** | Which parameters influence a particular prediction? | In the office, the answer to task 3 depends most on the fresh air during the day. | [Office](1_office/office_report.pdf), Sections 7.1 and 11 |
-| **Identifiability analysis** | Can the measurements determine those parameters? | A constant level in an occupied room gives only the ratio $g/\lambda$. This is the problem of the bedroom. | [Office](1_office/office_report.pdf), Section 7.2; [bedroom](3_bedroom/bedroom_report.pdf), Section 5.3 |
-| **Experimental design** | Under which conditions should we collect measurements to determine them? | In an empty room that still holds CO₂ from the people. The level then falls, and the speed of the fall gives $\lambda$. | [Office](1_office/office_report.pdf), Sections 7.3 and 12 |
-| **Counterfactual analysis** | Can we reliably predict what happens when we change the system? | Only if the measurements have determined the parameters that the change makes important. | [Office](1_office/office_report.pdf), Section 10 |
+| **Sensitivity analysis** | Which parameters influence a particular prediction? | In the office, the answer to task 3 depends most on the fresh air during the day. | [Office](1_office/office_report.pdf), Sections 5 and 8 |
+| **Identifiability analysis** | Can the measurements determine those parameters? | A constant level in an occupied room gives only the ratio $g/\lambda$. This is the problem of the bedroom. | [Office](1_office/office_report.pdf), Section 5; [bedroom](3_bedroom/bedroom_report.pdf), Section 5 |
+| **Experimental design** | Under which conditions should we collect measurements to determine them? | In an empty room that still holds CO₂ from the people. The level then falls, and the speed of the fall gives $\lambda$. | [Office](1_office/office_report.pdf), Sections 5 and 9 |
+| **Counterfactual analysis** | Can we reliably predict what happens when we change the system? | Only if the measurements have determined the parameters that the change makes important. | [Office](1_office/office_report.pdf), Section 7 |
 
 <img src="report_sources/figures/office_identify.png" width="480" alt="An empty room with four different rates of fresh air">
 
@@ -101,19 +101,19 @@ This takes about ten seconds, because it reads the saved draws. Set `FIT = True`
 ## Where to find things
 
 ```
-1_office/           the main data set: two reports, notebook, script, checks, data, results
+1_office/           an office: article, short version, notebook, script, checks, data, results
 2_office_swapped/   the same office, fitted to the other week
 3_bedroom/          a bedroom, with people at night
 4_head_count/       an office where the number of people is known
 5_laboratory/       a laboratory where the air flow is measured
 animations/         two short films, and the code that draws them
-report_sources/     the LaTeX files of the reports, and the code of all figures
+report_sources/     the LaTeX files of the articles, and the code of all figures
 DATA_SOURCES.md     where the data come from, and their licence
 TOOLS.md            software and AI tools
 ```
 
 ## About
 
-The condensed report was written for an assignment in a PhD application. The code here is a simplified version of the code of that assignment. The full report and the other data sets came later.
+The project grew out of an assignment for a PhD application. The short version of the office article is from that assignment. The code is a simplified version of the code of that assignment.
 
 The data are public, under CC BY 4.0 ([sources](DATA_SOURCES.md)). Author: Reza Khosravi. Tools: [TOOLS.md](TOOLS.md).

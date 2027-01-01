@@ -27,7 +27,7 @@ A second office, in December 2017 and January 2018. Here the number of people is
 
 | File | What it is |
 |---|---|
-| [head_count_report.pdf](head_count_report.pdf) | the report, 5 pages |
+| [head_count_report.pdf](head_count_report.pdf) | the article, 4 pages |
 | [co2_count.ipynb](co2_count.ipynb) | first the data, then the analysis with its outputs |
 | [co2_count.py](co2_count.py) | the script: only the settings differ from [co2_room.py](../1_office/co2_room.py) |
 | [plots.py](plots.py) | the figures of the notebook and the script |

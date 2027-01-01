@@ -27,7 +27,7 @@ The same office and the same code. Now the later week is fitted, and the first w
 
 | File | What it is |
 |---|---|
-| [swapped_weeks_report.pdf](swapped_weeks_report.pdf) | the report, 4 pages |
+| [swapped_weeks_report.pdf](swapped_weeks_report.pdf) | the article, 4 pages |
 | [co2_swap.ipynb](co2_swap.ipynb) | the analysis with its outputs. Part 13 tests whether the answer is possible |
 | [co2_swap.py](co2_swap.py) | the script: only the two file names differ from [co2_room.py](../1_office/co2_room.py) |
 | [plots.py](plots.py) | the figures of the notebook and the script |

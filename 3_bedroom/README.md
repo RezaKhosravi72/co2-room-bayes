@@ -27,7 +27,7 @@ A bedroom in January and February 2023. People are there at night. A label says 
 
 | File | What it is |
 |---|---|
-| [bedroom_report.pdf](bedroom_report.pdf) | the report, 3 pages |
+| [bedroom_report.pdf](bedroom_report.pdf) | the article, 3 pages |
 | [co2_bedroom.ipynb](co2_bedroom.ipynb) | first the data, then the analysis with its outputs |
 | [co2_bedroom.py](co2_bedroom.py) | the script: only the settings differ from [co2_room.py](../1_office/co2_room.py) |
 | [plots.py](plots.py) | the figures of the notebook and the script |

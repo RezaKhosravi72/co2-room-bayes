@@ -14,7 +14,7 @@ One office in February 2015. A label says whether the room is occupied. It does 
 |---|---|
 | **1. Fit** (2 to 10 February) | About 0.6 air changes per hour on a typical day. The mean error of the curve is 35 ppm. |
 | **2. Predict** (11 to 18 February) | 52 % of the readings are within 25 %. A flat line reaches 42 %. In this week, the level of the empty room rises, and the model cannot follow. |
-| **3. Ventilate** (9 February) | 1.32 more air changes per hour, or 96 m³/h. This is the answer that I would use, with the assumptions in the report. |
+| **3. Ventilate** (9 February) | 1.32 more air changes per hour, or 96 m³/h. This is the answer that I would use, with the assumptions in the article. |
 
 ## What matters most here
 
@@ -27,8 +27,8 @@ One office in February 2015. A label says whether the room is occupied. It does 
 
 | File | What it is |
 |---|---|
-| [office_report_condensed.pdf](office_report_condensed.pdf) | the condensed report, 3 pages |
-| [office_report.pdf](office_report.pdf) | the full report, 11 pages: derivations, priors, checks and limits |
+| [office_report.pdf](office_report.pdf) | the article, 10 pages: derivations, priors, checks and limits |
+| [office_report_condensed.pdf](office_report_condensed.pdf) | a short version, 3 pages |
 | [co2_room.ipynb](co2_room.ipynb) | the analysis, one cell for each part, with its outputs |
 | [co2_room.py](co2_room.py) | the same code as one script |
 | [checks.py](checks.py) | two checks with a known answer: the exact time step, and fits to simulated readings |

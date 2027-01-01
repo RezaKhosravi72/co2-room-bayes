@@ -1,29 +1,22 @@
 \input{report_style.tex}
-\hypersetup{pdftitle={The same CO2 model in a bedroom},pdfauthor={Reza Khosravi}}
+\hypersetup{pdftitle={A CO2 model of a bedroom: a good prediction, but an answer that is not reliable},pdfauthor={Reza Khosravi}}
 \begin{document}
 
-\reporttitle{The same \co{} model in a bedroom}{A good score, and an answer that is not reliable}
-{Reza Khosravi \textbullet{} December 2026 \textbullet{} code: \code{co2\_bedroom.py}}
-{I applied the model and the code of the first office to the public record of a bedroom. Only the settings changed. The prediction is good. But the answer on more fresh air is not reliable, because the record fixes the ratio of the source and the rate, and says little about each of them.}
-{\result{84\,\% against 59\,\%}{of the predicted readings are within 25\,\%, by the model and by a flat line.}
-\result{3.8 seated adults}{is the fitted source of the worst night. This is not plausible in a bedroom of 16~m\textsuperscript{2}.}
-\result{156 or 58\flow}{more air for this night: the first number is the answer of the code, and the second is the answer if two seated adults were in the room.}}
+\articletitle{A \co{} model of a bedroom:\\a good prediction, but an answer that is not reliable}
+{Data set 3 of 5 \textbullet{} January 2027}
+{One simple model is fitted to the \co{} records of five public data sets. This article is about a bedroom, where people are present at night and only a label says so. The model predicts the last 36 hours of the record well: 84\,\% of the readings are within 25\,\%, against 59\,\% for a flat line. To keep the worst night below 1000~ppm, the code asks for 156\flow{} more fresh air. I do not trust this answer, because it needs a source of 3.8 seated adults in a room of 16~m\textsuperscript{2}. The record fixes the ratio of the source and the air-change rate, but it says little about each of them. If two seated adults were in the room, 58\flow{} would be enough.}
 
-\section{The question}
+\section{Introduction}
 
-\subsection{A room that is used at night}
+People breathe out \co, and fresh air removes it. The \co{} level therefore shows how well a room is ventilated, and a common target is a level below 1000~ppm. In this project I fit one simple model to five public data sets, and each time it has the same three tasks. It must estimate how much fresh air enters the room and how much \co{} the people add, and it must predict days that were not used in the fit. The third task is to find how much more fresh air would have kept the worst day below 1000~ppm.
 
-An office is occupied during the day, and it is empty at night. A bedroom reverses this rhythm. Does the method still work, when only a label says that people are present?
+The room of this article is a bedroom. An office is occupied during the day and empty at night, and a bedroom reverses this rhythm. As in the first office, a label is all that is known about the people, and I wanted to know whether the method still works here.
 
-\subsection{Four questions about a model}
-
-\input{four_topics.tex}
+A good prediction is not enough for a decision. For the worst night I therefore also ask whether the effect of more fresh air can be predicted reliably (counterfactual analysis), whether the readings can determine the parameters behind the answer (identifiability analysis), how much these parameters influence it (sensitivity analysis), and which measurements would help (experimental design).
 
 \input{the_model.tex}
 
-\section{The room}
-
-\subsection{The record and the settings}
+\section{Data}
 
 \begin{figure*}[t]
 \centering\includegraphics[width=\textwidth]{bedroom_fit.pdf}
@@ -31,7 +24,7 @@ An office is occupied during the day, and it is empty at night. A bedroom revers
 \label{fig:bfit}
 \end{figure*}
 
-The record is public [2]. Figure~\ref{fig:bfit} shows it, together with the fit and the prediction. Table~\ref{tab:room} lists the settings. The remaining \term{priors}, the distributions before the readings are seen, are those of the first office.
+The record is public [1]. Figure~\ref{fig:bfit} shows it together with the fit and the prediction, and Table~\ref{tab:room} lists the settings. The remaining \term{priors}, the distributions of the parameters before the readings are seen, are those of the first office.
 
 \begin{table}[!htb]
 \caption{The record and the settings.}
@@ -39,23 +32,19 @@ The record is public [2]. Figure~\ref{fig:bfit} shows it, together with the fit 
 \footnotesize
 \begin{tabularx}{\columnwidth}{@{}>{\RaggedRight\arraybackslash}p{2.2cm} >{\RaggedRight\arraybackslash}X@{}}
 \toprule
-Volume & 40~m\textsuperscript{3}. The height of 2.5~m is a guess, because the source gives only the floor area\\
+Volume & 40~m\textsuperscript{3}. The height of 2.5~m is a guess, because the data give only the floor area\\
 One reading every & 15 minutes\\
 People & a label, 0 or 1. So $g$ is the source of all people together\\
 Fitted & 6 days, January and February 2023\\
 Predicted & the last 36 hours, with one night\\
-Prior median of $g$ & 1.5 seated adults of 0.0052 litres per second [3]. One adult is 468~ppm per hour in this room\\
+Prior median of $g$ & 1.5 seated adults of 0.0052 litres per second [2]. One adult is 468~ppm per hour in this room\\
 A day starts at & 12:00\\
 Rate and source & one for each day\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{A day must contain one whole night}
-
-In the office, a day starts at 06:00. Here this cuts every night into two parts. One ``day'' then holds the end of one night and the start of the next (Fig.~\ref{fig:cut}). The two nights can be very different, but they must share one rate and one source. The separate runs of the sampler, its chains, then disagree, with $\hat R=1.53$. A value near 1 means that they agree.
-
-With a start at 12:00, each night is whole, and $\hat R$ is 1.003.
+One setting had to change for a room that is used at night. In the office, a day starts at 06:00. Here this would cut every night into two parts, so that one ``day'' holds the end of one night and the start of the next (Fig.~\ref{fig:cut}). Two nights can be very different, but they would have to share one rate and one source. The separate runs of the sampler, its chains, then disagree, with $\hat R=1.53$ where a value near 1 means agreement. With a start at 12:00 each night stays whole, and $\hat R$ is 1.003.
 
 \begin{figure}[!htb]
 \centering\includegraphics[width=\columnwidth]{bedroom_cut.pdf}
@@ -63,29 +52,17 @@ With a start at 12:00, each night is whole, and $\hat R$ is 1.003.
 \label{fig:cut}
 \end{figure}
 
-\section{The prediction}
+\section{Prediction of the last night}
 
-\subsection{The score is good}
+On the predicted days, 84\,\% of the readings are within 25\,\%, and the flat line reaches 59\,\% (Fig.~\ref{fig:bfit}, right). The difference is larger while the room is occupied, where it is 75\,\% against 19\,\%.
 
-On the predicted days, 84\,\% of the readings are within 25\,\%. The flat line reaches 59\,\% (Fig.~\ref{fig:bfit}, right). While the room is occupied, it is 75\,\% against 19\,\%.
+Two things make this result weaker than it looks. The 90\,\% \term{band}, the range that should contain 90\,\% of the readings, contains 99\,\%, which is too many. The fitted nights are so different from each other that the band of a new night becomes very wide, and a wide band contains nearly everything. The score also rests on a single night, which holds 45 of the 48 occupied readings. It was an ordinary night with a peak of 1084~ppm. For a night like 30~January, the same prediction would probably fail.
 
-\subsection{The band is too wide}
+\section{More fresh air for the worst night}
 
-The 90\,\% band should contain 90\,\% of the readings. It contains 99\,\%. This is not a sign of a good model. The nights are so different that the band of a new night is very wide. A wide band contains nearly everything.
+The third task is a counterfactual analysis: what would the night of 30~January have looked like with more fresh air? The code first finds the source that reproduces the measured curve, and then computes the night again with more air. To stay below 1000~ppm with 90\,\% probability, the night needs 3.90 more air changes per hour, or 156\flow.
 
-\subsection{One night is weak evidence}
-
-The score comes from one night. It holds 45 of the 48 occupied readings. It was an ordinary night, with a peak of 1084~ppm. For a night like 30~January, the same prediction would fail.
-
-\section{More air for the worst night}
-
-\subsection{The answer of the code}
-
-\topic{counterfactual} What would the night of 30~January have looked like with more fresh air? The code recovers the source from the measured curve. Then it runs the night again with more air. To stay below 1000~ppm with 90\,\% probability, the night needs 3.90 more air changes per hour, or 156\flow.
-
-\subsection{The source is not plausible}
-
-The fitted source of this night is 3.8 seated adults (Fig.~\ref{fig:bsource}). The recovered source, averaged over an hour, reaches almost five. This is not plausible in a bedroom of 16~m\textsuperscript{2}. So something in the calculation is probably wrong.
+The source behind this answer is the problem. Its fitted value is 3.8 seated adults for this night (Fig.~\ref{fig:bsource}), and the recovered source, averaged over an hour, reaches almost five. This is not plausible in a bedroom of 16~m\textsuperscript{2}, so something in the calculation is probably wrong.
 
 \begin{figure}[!htb]
 \centering\includegraphics[width=\columnwidth]{bedroom_source.pdf}
@@ -93,17 +70,11 @@ The fitted source of this night is 3.8 seated adults (Fig.~\ref{fig:bsource}). T
 \label{fig:bsource}
 \end{figure}
 
-\subsection{The night fixes only a ratio}
-
-\topic{identifiability} Near the end of the night, the level is almost constant. With $dC/dt\approx0$ and $o=1$, Eq.~(\ref{eq:model}) gives
+An identifiability analysis shows the reason: the night does not determine the source. Near the end of the night the level is almost constant, and with $dC/dt\approx0$ and $o=1$ Eq.~(\ref{eq:model}) gives
 \[g\approx\lambda\,(C-\cout).\]
-Twice the source with twice the rate gives the same level. So this level fixes only the ratio $g/\lambda$. It does not determine the source or the rate.
+Twice the source with twice the rate gives the same level. The constant level therefore fixes only the ratio $g/\lambda$, and neither of the two is identifiable on its own.
 
-\subsection{The rise and the fall do not agree}
-
-The level must change to show the rate. This happens twice: it rises in the evening, and it falls in the morning. The two give different rates (Table~\ref{tab:rates}). Perhaps a door or a window was opened in the morning.
-
-The fit gives one rate to the whole night. This rate may be too high for the hours of sleep.
+Only a change of the level can separate them. This happens twice, when the level rises in the evening and when it falls in the morning, but the two give different rates (Table~\ref{tab:rates}). Perhaps a door or a window was opened in the morning. The fit gives one rate to the whole night, and this rate may be too high for the hours of sleep.
 
 \begin{table}[!htb]
 \caption{The rate of the night of 30~January, from different parts of the record. The ranges depend on the hours that are used.}
@@ -120,49 +91,30 @@ the fit of the whole night & 1.36\\
 \end{tabular}
 \end{table}
 
-\subsection{How the rate influences the answer}
-
-\topic{sensitivity} At the limit, the new rate must remove the source at 1000~ppm. So the increase is $\Delta\lambda=g/(1000-\cout)-\lambda$. Now insert $g\approx\lambda(C-\cout)$:
+A short sensitivity analysis shows how much this matters for the answer. At the limit, the new rate must remove the source at 1000~ppm, so the increase is $\Delta\lambda=g/(1000-\cout)-\lambda$. With $g\approx\lambda(C-\cout)$ this becomes
 \[\Delta\lambda\approx\lambda\,\frac{C-1000}{1000-\cout}.\]
-In this estimate, the answer is proportional to the rate. If the rate is too high, the source and the extra air are too high by the same factor.
+In this estimate the answer is proportional to the rate. If the rate is too high, the source and the extra air are too high by the same factor. With the fitted rate the estimate gives about 3.0 per hour. The code gives 3.90, because the estimate assumes a constant level, while the recovered source has peaks above its mean.
 
-The estimate assumes a constant level. With the fitted rate it gives about 3.0 per hour. The code gives 3.90, because the recovered source has peaks above its mean.
-
-\subsection{The same night with two people}
-
-Suppose that two seated adults were in the room. Their source is $g=936$~ppm per hour. The level of the night is near 2150~ppm, and the incoming air is at 481~ppm. The ratio then gives the rate:
+Now suppose that two seated adults were in the room. Their source is $g=936$~ppm per hour. The level of the night is near 2150~ppm and the incoming air is at 481~ppm, so the ratio gives the rate
 \[\lambda=\frac{936}{2150-481}\approx0.56\ph.\]
-With this rate, the recovered source stays near two adults from midnight to 08:00. So the record does not contradict it.
-
-To stay below 1000~ppm, the total rate must be
-\[\frac{936}{1000-481}\approx1.80\ph.\]
-So the increase is about 1.2 per hour. The code gives 1.45 with this rate, or 58\flow, because it again includes the peaks. Both are far below the 156\flow{} of the fitted rate.
-
-A sleeping adult gives less \co{} than a seated one. Then the night needs even less air.
+With this rate, the recovered source stays near two adults from midnight to 08:00, so the record does not contradict it. To stay below 1000~ppm, the total rate must be
+\[\frac{936}{1000-481}\approx1.80\ph,\]
+which is an increase of about 1.2 per hour. The code gives 1.45 with this rate, or 58\flow, because it again includes the peaks. Both are far below the 156\flow{} of the fitted rate. A sleeping adult gives less \co{} than a seated one, so the night would need even less air.
 
 \section{What to measure next}
 
-\topic{design} The record needs one more fact before it can support a decision.
-\begin{itemize}
-\item The number of people would give the source. The ratio then gives the rate.
-\item The state of the door would say whether the rate of the morning also holds for the night.
-\end{itemize}
+In an experimental design for this room, the number of people comes first, because the record cannot support a decision without it. It would give the source, and the ratio would then give the rate. The state of the door would also help, because it would say whether the rate of the morning also holds for the night.
 
-\section{What matters most}
+\section{Conclusion}
 
-\card{sensitivity}{The answer on more air is proportional to the rate during the night.}
+The bedroom has a better score than the first office, but its advice cannot be used, because the score and the advice need different things from the data. The score tests only the \co{} level, and the record describes this level well. The advice needs the rate and the source separately, and the constant level of a night fixes only their ratio. Since the answer is proportional to the rate, an error in the rate goes straight into the extra air. A count of the people would settle most of this.
 
-\card{identifiability}{The constant level of a night fixes only the ratio of the source and the rate. Only a change of the level, under constant conditions, shows the rate.}
-
-\card{design}{Count the people, or record the state of the door.}
-
-\card{counterfactual}{This model has a better score than the one of the first office, but its advice cannot be used. The score tests the level. The advice needs the rate and the source separately.}
-
-\section*{References}
-{\footnotesize\raggedright
-\begin{enumerate}[label={[\arabic*]},leftmargin=2em]
-\item L.~M. Candanedo, V.~Feldheim, Accurate occupancy detection of an office room from light, temperature, humidity and \co{} measurements using statistical learning models, \textit{Energy and Buildings} 112 (2016) 28--39.
+\begin{references}
 \item K.~H. Andersen, H.~Johra, A.~Marszal-Pomianowska, P.~K. Heiselberg, H.~N. Knudsen, Dataset of room-level indoor environmental quality measurements and occupancy ground truth for five residential apartments in Denmark, Zenodo (2024), \mbox{doi:10.5281/zenodo.10761326}, CC~BY~4.0.
 \item A.~Persily, L.~de~Jonge, Carbon dioxide generation rates for building occupants, \textit{Indoor Air} 27 (2017) 868--879.
-\end{enumerate}}
+\end{references}
+
+\section*{Data and code}
+
+{\footnotesize The data, the code (\code{co2\_bedroom.ipynb} and \code{co2\_bedroom.py}), the saved draws and a statement on the tools that I used (\code{TOOLS.md}) are in the repository of this article.\par}
 \end{document}
