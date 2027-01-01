@@ -4,6 +4,10 @@
 
 A small laboratory in October and November 2025. The number of people is known, and the supply air flow is measured.
 
+<img src="../report_sources/figures/diagram_room_laboratory.png" width="560" alt="A small laboratory with two people">
+
+*The laboratory as one well-mixed zone (sketch).*
+
 ![The fitted and the predicted days](../report_sources/figures/room_5_laboratory.png)
 
 *Grey: measured. Blue: the model with its 90 % band, cut at the top. Yellow: the number of people. Dotted red: 1000 ppm. Long gaps in the record are shortened.*

@@ -20,7 +20,9 @@ A model always gives an answer to task 3. Four analyses say whether this answer 
 
 ## The model
 
-<img src="report_sources/figures/diagram_room.png" width="420" alt="The room as one well-mixed zone">
+<img src="report_sources/figures/diagram_room.png" width="720" alt="An office with three people: fresh air enters, mixes with the air of the room, and the same flow leaves">
+
+*Fresh air enters, mixes with the air of the room, and the same flow leaves. Dots: CO₂. Small orange arrows: what the people add.*
 
 The room is one well-mixed zone with one CO₂ level $C$:
 
@@ -84,7 +86,7 @@ The air changes are those of a typical day. The 52 % are from the first run, whi
 
 ![The worst day of the office as measured, and with more fresh air](animations/nine_february.gif)
 
-*9 February 2015, the worst day of the office. Top: as measured. Bottom: the same people with 96 m³/h more fresh air.*
+*9 February 2015, the worst day of the office. Top: as measured. Bottom: the same people with 96 m³/h more fresh air. The dots show the CO₂, and the width of the arrows the air flow.*
 
 This answer assumes that the room exchanged as much air during the day as in the evening. Only the evening shows $\lambda$ clearly. The errors of neighbouring readings are alike. If this is taken into account, the day needs 102 m³/h.
 

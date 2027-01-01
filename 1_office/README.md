@@ -4,6 +4,10 @@
 
 One office in February 2015. A label says whether the room is occupied. It does not say how many people are there.
 
+<img src="../report_sources/figures/diagram_room.png" width="560" alt="An office with three people">
+
+*An office as one well-mixed zone (sketch). The number of people is only an example.*
+
 ![The fitted and the predicted days](../report_sources/figures/room_1_office.png)
 
 *Grey: measured. Blue: the model with its 90 % band, cut at the top. Yellow: the room is occupied. Dotted red: 1000 ppm.*

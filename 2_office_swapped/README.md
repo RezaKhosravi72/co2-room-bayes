@@ -4,6 +4,10 @@
 
 The same office and the same code. Now the later week is fitted, and the first week is predicted. Does the result depend on the week?
 
+<img src="../report_sources/figures/diagram_room_night.png" width="560" alt="The empty office at night with an open door">
+
+*A possible reason for the high nights of the later week (sketch). Nobody measured the air in the corridor.*
+
 ![The fitted and the predicted days](../report_sources/figures/room_2_office_swapped.png)
 
 *Grey: measured. Blue: the model with its 90 % band, cut at the top. Yellow: the room is occupied. Dotted red: 1000 ppm.*

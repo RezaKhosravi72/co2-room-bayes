@@ -14,7 +14,9 @@
 \titleformat{\section}{\normalfont\large\bfseries\raggedright}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\normalfont\normalsize\bfseries\itshape\raggedright}{\thesubsection}{0.5em}{}
 \pretocmd{\section}{\needspace{6\baselineskip}}{}{}
-\pretocmd{\subsection}{\needspace{4\baselineskip}}{}{}
+\makeatletter  % no break between a section and its first subsection
+\pretocmd{\subsection}{\if@nobreak\else\needspace{4\baselineskip}\fi}{}{}
+\makeatother
 \titlespacing*{\section}{0pt}{12pt plus 3pt minus 2pt}{4pt}
 \titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2pt}
 

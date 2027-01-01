@@ -1,4 +1,4 @@
-% the same section for the bedroom, the head count and the laboratory
+% the same section for the bedroom, the head count and the laboratory; each article sets \roompicture and \roomcaption
 \section{Model}
 
 The room is treated as one well-mixed zone (Fig.~\ref{fig:room}), so a single \co{} level $C$ describes all of it. This level changes for two reasons: fresh air replaces the air of the room, and people add \co. Together they give
@@ -9,8 +9,8 @@ The room is treated as one well-mixed zone (Fig.~\ref{fig:room}), so a single \c
 Here $\lambda$ is the \term{air-change rate}, the number of room volumes of fresh air that enter per hour, and \cout{} is the level of the incoming air. The \term{source} $g$ says how fast people alone would raise the level, in ppm per hour. The function $o(t)$ says whether people are present, or how many.
 
 \begin{figure}[!htb]
-\centering\includegraphics[width=.78\columnwidth]{diagram_room.pdf}
-\caption{The room as one well-mixed zone. The same flow $Q$ enters and leaves, and $\lambda=Q/V$.}
+\centering\includegraphics[width=\columnwidth]{\roompicture.pdf}
+\caption{\roomcaption}
 \label{fig:room}
 \end{figure}
 

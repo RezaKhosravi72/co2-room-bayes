@@ -4,6 +4,10 @@
 
 A bedroom in January and February 2023. People are there at night. A label says whether the room is occupied.
 
+<img src="../report_sources/figures/diagram_room_bedroom.png" width="560" alt="A bedroom at night with two people">
+
+*The bedroom as one well-mixed zone (sketch). The record does not say how many people sleep here.*
+
 ![The fitted and the predicted days](../report_sources/figures/room_3_bedroom.png)
 
 *Grey: measured. Blue: the model with its 90 % band, cut at the top. Yellow: the room is occupied. Dotted red: 1000 ppm.*

@@ -13,14 +13,12 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "report_sources" / "figures" / "src"))
+from room_3d import Room3D  # noqa: E402
 from rooms import run  # noqa: E402
 from style import INK, MEASURED, MODEL, PEOPLE, SOFT, plt  # noqa: E402
-from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
-from matplotlib.patches import Circle, FancyBboxPatch, Polygon, Rectangle  # noqa: E402
 
 START, END = pd.Timestamp("2015-02-13 07:00"), pd.Timestamp("2015-02-16 08:30")     # Friday morning to Monday morning
 SECONDS, HOLD_FIRST, HOLD_LAST, FPS = 17, 1.0, 5.0, 24
-LEVEL_COLOUR = LinearSegmentedColormap.from_list("level", ["#fbf7f6", "#f0d9d6", "#d08c8d", "#8c2341"])
 
 # --- the readings of these days, and the median of the prediction (it uses the times, the labels and the first reading of the week)
 r = run("co2_room")
@@ -48,50 +46,22 @@ sky.text(60, 662, "A weekend with nobody in the office", fontsize=25, weight="bo
 time_text = sky.text(1216, 662, "", fontsize=25, weight="bold", ha="right", va="center", color=SOFT)
 
 
-def arrow(x0, x1, y, width, **look):
-    """A flat arrow. Its width is proportional to the air flow."""
-    head = 26 + 0.55 * width
-    half, wide = width / 2, width / 2 + 11
-    shape = [(x0, y - half), (x1 - head, y - half), (x1 - head, y - wide), (x1, y), (x1 - head, y + wide), (x1 - head, y + half), (x0, y + half)]
-    return sky.add_patch(Polygon(shape, closed=True, joinstyle="round", **look))
-
-
 class Room:
-    """One room: its air, its walls with two openings, two people, and the air that comes in and goes out."""
-    left, right, height, gap = 180, 500, 176, 74
+    """One room, with its name, its level, and the level of the incoming air."""
 
-    def __init__(self, floor, name, colour, words, incoming):
-        self.level_text = sky.text(self.right, floor + self.height + 21, "", fontsize=16, weight="bold", ha="right", va="center")
-        sky.text(self.left, floor + self.height + 21, name, fontsize=15, weight="bold", va="center", color=colour)
-        self.air = sky.add_patch(Rectangle((self.left, floor), self.right - self.left, self.height, lw=0))
-        top, low = floor + self.height, floor + 78
-        for x in (self.left, self.right):
-            sky.plot([x, x], [floor, low], color=INK, lw=5, solid_capstyle="butt")
-            sky.plot([x, x], [low + self.gap, top], color=INK, lw=5, solid_capstyle="butt")
-        for y in (floor, top):
-            sky.plot([self.left - 3.4, self.right + 3.4], [y, y], color=INK, lw=5, solid_capstyle="butt")
-        middle = low + self.gap / 2
-        arrow(62, 232, middle, 14, facecolor="#a9c6e6", edgecolor=MODEL, lw=1.2, zorder=4)
-        self.out = arrow(448, 618, middle, 14, edgecolor=INK, lw=1.2, zorder=4)
-        sky.text(147, middle + 27, incoming, fontsize=12.5, ha="right", va="center", color=MODEL)
-        sky.text(self.left - 3, floor - 24, words, fontsize=12.5, va="center", color=SOFT)
-        self.people = []
-        for x in (314, 366):
-            body = FancyBboxPatch((x - 15, floor + 8), 30, 42, boxstyle="round,pad=0,rounding_size=12", facecolor=PEOPLE, edgecolor="white", lw=1.2, zorder=3)
-            head = Circle((x, floor + 66), 12.5, facecolor=PEOPLE, edgecolor="white", lw=1.2, zorder=3)
-            self.people += [sky.add_patch(body), sky.add_patch(head)]
+    def __init__(self, y, name, incoming, colour):
+        self.room = Room3D(sky, 40, y, "small")
+        sky.text(118, y + 278, name, fontsize=15, weight="bold", va="center", color=colour)
+        sky.text(104, y + 168, incoming, fontsize=12.5, ha="right", va="center", color=MODEL)
+        self.level_text = sky.text(512, y + 278, "", fontsize=16, weight="bold", ha="right", va="center")
 
-    def show(self, level, somebody):
-        colour = LEVEL_COLOUR((level - 430) / (1250 - 430))
-        self.air.set_facecolor(colour)
-        self.out.set_facecolor(colour)
+    def show(self, level, somebody, time):
+        self.room.show(level, 2.0 if somebody else 0.0, time)
         self.level_text.set_text(f"{round(level, -1):.0f} ppm")
-        for piece in self.people:
-            piece.set_alpha(1.0 if somebody else 0.0)
 
 
-rooms = [Room(400, "as measured", SOFT, "the level of the incoming air was not measured", "level: ?"),
-         Room(110, "in the model", MODEL, "the incoming air always has the same level", f"{np.median(r.post['c_out']):.0f} ppm")]
+rooms = [Room(334, "as measured", "?", SOFT), Room(20, "in the model", f"{np.median(r.post['c_out']):.0f} ppm", MODEL)]
+sky.set(xlim=(0, 1280), ylim=(0, 720), aspect="auto")
 
 chart.set(xlim=(0, hour[-1] + 0.5), ylim=(330, 1290), yticks=[400, 600, 800, 1000, 1200])
 chart.tick_params(labelsize=13, length=0, bottom=False, labelbottom=False)
@@ -120,7 +90,7 @@ def draw(h, last=False):
     for line, end, room, values in zip(lines, ends, rooms, (measured, model)):
         line.set_data(np.append(hour[seen], h), np.append(values[seen], at(values, h)))
         end.set_data([h], [at(values, h)])
-        room.show(at(values, h), somebody)
+        room.show(at(values, h), somebody, SECONDS * h / hour[-1])
     if area is not None:
         area.remove()
     area = below.fill_between(hour[seen], inside[seen], step="post", color=PEOPLE, lw=0)

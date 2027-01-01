@@ -1,0 +1,13 @@
+\input{room_labels.tex}
+\begin{document}
+\begin{tikzpicture}
+  \foreach \name/\who/\found [count=\k] in {
+      empty_low/{empty, at $C_\mathrm{out}$}/{only $C_\mathrm{out}$},
+      empty_high/{empty, falling}/{the rate $\lambda$},
+      full_high/{occupied, constant}/{only the ratio $g/\lambda$},
+      full_rising/{occupied, rising}/{$\lambda$ and $g$}}{
+    \node[inner sep=0] (r) at (4.45*\k,0) {\includegraphics[width=4.35cm]{../rooms_3d/\name.jpg}};
+    \node[tag,anchor=north,text=soft] at (4.45*\k,-1.2) {\who};
+    \node[tag,anchor=north,font=\footnotesize\bfseries] at (4.45*\k,-1.62) {\found};}
+\end{tikzpicture}
+\end{document}

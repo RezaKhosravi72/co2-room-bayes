@@ -1,0 +1,16 @@
+% The labels on the 3D pictures. \room{name}{width} sets the picture; inside the scope, (0,0) to (1,1) is the picture.
+\input{diagram_style.tex}
+\usepackage{graphicx}
+\definecolor{roomair}{HTML}{9C3D4D}
+\tikzset{
+  tag/.style={font=\footnotesize,align=center,inner sep=1pt},
+  note/.style={font=\footnotesize,align=center,fill=white,fill opacity=.86,text opacity=1,rounded corners=3pt,inner sep=3pt},
+  lead/.style={draw=ink!75,line width=.6pt,shorten >=1pt},
+}
+\newenvironment{room}[2]{\begin{tikzpicture}
+  \node[anchor=south west,inner sep=0] (picture) at (0,0) {\includegraphics[width=#2]{../rooms_3d/#1.jpg}};
+  \begin{scope}[x={(picture.south east)},y={(picture.north west)}]\input{../rooms_3d/#1.tex}}
+  {\end{scope}\end{tikzpicture}}
+% few words on the picture, the rest stands in the caption
+\newcommand{\airin}[2][fresh air]{\node[tag,anchor=south east,text=model] at ([xshift=-7pt,yshift=10pt]wall|-inflow) {\textbf{#1}}; \node[tag,anchor=north east] at ([xshift=-7pt,yshift=-10pt]wall|-inflow) {#2};}
+\newcommand{\airout}[1]{\node[tag,anchor=south,text=roomair] at ([yshift=12pt]outflow) {\textbf{air out}}; \node[tag,anchor=north] at ([yshift=-12pt]outflow) {#1};}

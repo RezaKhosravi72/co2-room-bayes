@@ -4,6 +4,10 @@
 
 A second office, in December 2017 and January 2018. Here the number of people is known.
 
+<img src="../report_sources/figures/diagram_room_count.png" width="560" alt="An office with three numbered people">
+
+*The office as one well-mixed zone (sketch), with three people counted.*
+
 ![The fitted and the predicted days](../report_sources/figures/room_4_head_count.png)
 
 *Grey: measured. Blue: the model with its 90 % band, cut at the top. Yellow: the number of people. Dotted red: 1000 ppm. Long gaps in the record are shortened.*

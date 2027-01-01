@@ -8,6 +8,7 @@
 | [report_numbers.py](report_numbers.py) | prints the numbers of the articles from the saved draws |
 | [figures/](figures) | the figures as PNG, and as PDF in `figures/pdf` |
 | [figures/src/](figures/src) | the code of the figures. [build_all.sh](figures/src/build_all.sh) draws all of them again |
+| [figures/src/rooms_3d/](figures/src/rooms_3d) | the rooms in 3D. `render_rooms.py` draws them in Chrome, and the `diagram_*.tex` files add the words |
 
 To build one article, run `tectonic office_report.tex` in this folder.
 

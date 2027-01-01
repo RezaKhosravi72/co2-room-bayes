@@ -1,42 +1,34 @@
 \input{diagram_style.tex}
+\usepackage{graphicx}
 \begin{document}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \tikzset{axis/.style={draw=soft,line width=.6pt}}
-  \foreach \x in {0,5.4,10.8} \fill[panel,rounded corners=4pt] (\x,0) rectangle (\x+4.6,3.95);
+  \foreach \x in {0,5.4,10.8} \draw[ink!22,line width=.6pt,rounded corners=4pt] (\x,0) rectangle (\x+4.6,3.95);
   % 1. the source from the curve
   \node[anchor=north west,font=\small\bfseries] at (.12,3.88) {1. What happened?};
-  \begin{scope}[shift={(.45,1.95)}]
+  \begin{scope}[shift={(.45,1.72)}]
     \draw[axis] (0,1.15)--(0,0)--(3.7,0);
     \draw[measured,line width=1.5pt] plot[smooth] coordinates {(0,.06)(.5,.45)(1,.62)(1.35,.42)(1.8,.85)(2.2,1.05)(2.6,.6)(3.1,.22)(3.65,.08)};
-    \node[small,anchor=west] at (2.5,.95) {level};
+    \node[text=soft,anchor=west] at (2.45,.95) {level};
   \end{scope}
-  \draw[go] (2.25,1.88)--(2.25,1.52);
-  \begin{scope}[shift={(.45,.78)}]
+  \draw[go] (2.25,1.62)--(2.25,1.24);
+  \begin{scope}[shift={(.45,.45)}]
     \draw[axis] (0,.7)--(0,0)--(3.7,0);
     \draw[fill=people,draw=none] (0,0) rectangle (.45,.42) (.45,0) rectangle (.9,.36) (.9,0) rectangle (1.35,.1) (1.35,0) rectangle (1.8,.56) (1.8,0) rectangle (2.25,.5);
-    \node[small,anchor=west] at (2.5,.4) {source};
+    \node[text=soft,anchor=west] at (2.45,.4) {source};
   \end{scope}
-  \node[small] at (2.3,.38) {recover the source with $\lambda_9$};
   % 2. more air
   \node[anchor=north west,font=\small\bfseries] at (5.52,3.88) {2. Change the air only};
-  \begin{scope}[shift={(6.35,1.35)}]
-    \fill[white] (0,0) rectangle (2.7,1.75);
-    \draw[line width=1.6pt,ink] (0,.35)--(0,0)--(2.7,0)--(2.7,.35) (0,.95)--(0,1.75)--(2.7,1.75)--(2.7,.95);
-    \foreach \x in {1.05,1.65}{\fill[people!90!black] (\x,.68) circle (.12); \fill[people!90!black,rounded corners=2pt] (\x-.17,.06) rectangle (\x+.17,.52);}
-    \draw[line width=4.2pt,model,-{Stealth[length=9pt,width=11pt]}] (-.6,.65)--(.42,.65);
-    \draw[line width=4.2pt,model,-{Stealth[length=9pt,width=11pt]}] (2.28,.65)--(3.3,.65);
-  \end{scope}
-  \node at (7.7,.86) {$\lambda_9\;\longrightarrow\;\lambda_9+\Delta\lambda$};
-  \node[small] at (7.7,.38) {the source stays the same};
+  \node[inner sep=0] at (7.7,2.02) {\includegraphics[width=4.5cm]{../rooms_3d/more_air.jpg}};
+  \node at (7.7,.42) {$\lambda_9\;\longrightarrow\;\lambda_9+\Delta\lambda$};
   % 3. the same day again
   \node[anchor=north west,font=\small\bfseries] at (10.92,3.88) {3. Run the day again};
-  \begin{scope}[shift={(11.25,.95)}]
+  \begin{scope}[shift={(11.25,.60)}]
     \draw[axis] (0,2.2)--(0,0)--(3.7,0);
-    \draw[limit,densely dotted,line width=1pt] (0,1.15)--(3.9,1.15) node[pos=1,above left,font=\scriptsize,inner sep=1.2pt] {1000 ppm};
+    \draw[limit,densely dotted,line width=1pt] (0,1.15)--(3.9,1.15) node[pos=1,above left,font=\footnotesize,inner sep=1.5pt] {1000 ppm};
     \draw[measured,line width=1.5pt] plot[smooth] coordinates {(0,.1)(.5,.85)(1,1.2)(1.35,.85)(1.8,1.65)(2.2,2.05)(2.6,1.1)(3.1,.4)(3.65,.12)};
     \draw[model,line width=1.7pt] plot[smooth] coordinates {(0,.1)(.45,.5)(1,.62)(1.35,.3)(1.8,.92)(2.2,1.03)(2.55,.35)(3,.1)(3.65,.06)};
   \end{scope}
-  \node[small] at (13.1,.38) {find the smallest sufficient $\Delta\lambda$};
   \draw[go,line width=1.4pt] (4.68,2)--(5.32,2); \draw[go,line width=1.4pt] (10.08,2)--(10.72,2);
 \end{tikzpicture}
 \end{document}
