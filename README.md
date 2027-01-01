@@ -79,7 +79,7 @@ An empty room that still holds CO₂ from the people is different. Its level fal
 
 <img src="report_sources/figures/office_identify.png" width="480" alt="An empty room with four different rates of fresh air">
 
-*An empty room with four different values of $\lambda$. Left: the level starts at that of the incoming air, and all four give the same line. Right: the level starts 1000 ppm higher, and each value gives its own curve.*
+*An empty room with four different values of λ. Left: the level starts at that of the incoming air, and all four give the same line. Right: the level starts 1000 ppm higher, and each value gives its own curve.*
 
 The details are in the [article on the office](1_office/office_report.pdf), Sections 5 and 7 to 9.
 
